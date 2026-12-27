@@ -966,7 +966,6 @@
               <div class="stock-num" id="stkBurger">2</div>
             </div>
           </div>
-          </div>
         </div>
 
         <!-- Threads / Consequences -->
@@ -993,13 +992,13 @@
           </div>
         </div>
 
-        <!-- Achievements -->
-        <div class="panel">
-          <div class="panel-title"><span>🏅 Osiągnięcia</span><span id="achCount">0/8</span></div>
-          <div class="tag-list" id="achievementsList">
+        <!-- Achievements (collapsible) -->
+        <details class="panel" id="achievementsDetails" style="padding:10px 14px;">
+          <summary class="panel-title" style="margin-bottom:0;cursor:pointer;list-style:none;user-select:none;"><span>🏅 Osiągnięcia ▾</span><span id="achCount">0/8</span></summary>
+          <div class="tag-list" id="achievementsList" style="margin-top:10px;">
             <div class="muted-empty">Odblokuj osiągnięcia podczas gry!</div>
           </div>
-        </div>
+        </details>
 
         <!-- Log -->
         <div class="panel">
