@@ -1229,13 +1229,13 @@
       ];
 
       const NIGHT_SCHEDULE = [
-        { name: "Poniedziałek", short: "Pon", cards: 8,  rent: 25, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: null },
-        { name: "Wtorek",       short: "Wt",  cards: 9,  rent: 30, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "retro", icon: "🕹️", label: "Noc Retro", desc: "+4 Klimatu na start zmiany i luźna atmosfera.", cls: "retro" } },
-        { name: "Środa",        short: "Śr",  cards: 10, rent: 35, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "karaoke", icon: "🎤", label: "Noc Karaoke", desc: "+2 Klimatu za obsługę + dużo większy popyt na drinki i shoty!", cls: "karaoke" } },
-        { name: "Czwartek",     short: "Czw", cards: 11, rent: 40, weekend: false, incidentWeight: 2, wear: 0, bouncerCost: 45, event: { id: "match", icon: "⚽", label: "Mecz w TV", desc: "Tłum na piwo (+więcej kart z piwem), ale większe ryzyko bójki!", cls: "match" } },
-        { name: "Piątek",       short: "Pt",  cards: 13, rent: 55, weekend: true,  incidentWeight: 3, wear: 5, bouncerCost: 60, event: { id: "weekend", icon: "🔥", label: "Gorączka Piątku", desc: "Droższa hurtownia, zegar 10s na incydentach i tłum!", cls: "weekend" } },
-        { name: "Sobota",       short: "Sob", cards: 14, rent: 65, weekend: true,  incidentWeight: 4, wear: 8, bouncerCost: 60, event: { id: "weekend", icon: "💥", label: "Szczyt Weekendu", desc: "Najwięcej gości, najwyższy czynsz i ryzyko awarii!", cls: "weekend" } },
-        { name: "Niedziela",    short: "Nd",  cards: 12, rent: 50, weekend: true,  incidentWeight: 3, wear: 4, bouncerCost: 60, event: { id: "weekend", icon: "🛋️", label: "Niedzielny After", desc: "Weekendowy poślizg: droższa hurtownia i zmęczeni goście.", cls: "weekend" } }
+        { name: "Poniedziałek", short: "Pon", cards: 8,  rent: 45, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: null },
+        { name: "Wtorek",       short: "Wt",  cards: 9,  rent: 55, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "retro", icon: "🕹️", label: "Noc Retro", desc: "+4 Klimatu na start zmiany i luźna atmosfera.", cls: "retro" } },
+        { name: "Środa",        short: "Śr",  cards: 10, rent: 65, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "karaoke", icon: "🎤", label: "Noc Karaoke", desc: "+2 Klimatu za obsługę + dużo większy popyt na drinki i shoty!", cls: "karaoke" } },
+        { name: "Czwartek",     short: "Czw", cards: 11, rent: 75, weekend: false, incidentWeight: 2, wear: 0, bouncerCost: 45, event: { id: "match", icon: "⚽", label: "Mecz w TV", desc: "Tłum na piwo (+więcej kart z piwem), ale większe ryzyko bójki!", cls: "match" } },
+        { name: "Piątek",       short: "Pt",  cards: 13, rent: 90, weekend: true,  incidentWeight: 3, wear: 5, bouncerCost: 60, event: { id: "weekend", icon: "🔥", label: "Gorączka Piątku", desc: "Droższa hurtownia, zegar 10s na incydentach i tłum!", cls: "weekend" } },
+        { name: "Sobota",       short: "Sob", cards: 14, rent: 105, weekend: true,  incidentWeight: 4, wear: 8, bouncerCost: 60, event: { id: "weekend", icon: "💥", label: "Szczyt Weekendu", desc: "Najwięcej gości, najwyższy czynsz i ryzyko awarii!", cls: "weekend" } },
+        { name: "Niedziela",    short: "Nd",  cards: 12, rent: 120, weekend: true,  incidentWeight: 3, wear: 4, bouncerCost: 60, event: { id: "weekend", icon: "🛋️", label: "Niedzielny After", desc: "Weekendowy poślizg: droższa hurtownia i zmęczeni goście.", cls: "weekend" } }
       ];
 
       function getSupplyPrices(nightCfg) {
@@ -1250,7 +1250,7 @@
         const days = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"];
         const idx = (nightNum - 1) % 7;
         const base = NIGHT_SCHEDULE[idx];
-        const weekBonus = Math.floor((nightNum - 1) / 7) * 15;
+        const weekBonus = Math.floor((nightNum - 1) / 7) * 20;
         return {
           name: days[idx],
           short: base.short,
