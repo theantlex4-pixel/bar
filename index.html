@@ -960,7 +960,7 @@
               <div class="stock-emoji">🚬</div>
               <div class="stock-num" id="stkCigs">2</div>
               <div class="stock-label">Papierosy</div>
-            
+            </div>
             <div class="stock-item" id="stkBurgerBox" style="grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; padding:8px 12px;">
               <div style="display:flex;align-items:center;gap:8px;"><span class="stock-emoji">🍔</span><div style="text-align:left;"><div class="stock-label" style="color:var(--text);font-weight:700;">Burgery / Obiad</div><div style="font-size:0.63rem;color:var(--amber);">Tylko Pon–Czw • psują się w Pt!</div></div></div>
               <div class="stock-num" id="stkBurger">2</div>
@@ -990,6 +990,14 @@
           <div class="panel-title"><span>🦍 Ochrona (tylko dziś)</span><span id="bouncerBadge">Brak</span></div>
           <div class="tag-list" id="bouncerStatus">
             <div class="muted-empty">Wynajmij ochroniarza w hurtowni na jedną noc.</div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="panel">
+          <div class="panel-title"><span>🏅 Osiągnięcia</span><span id="achCount">0/8</span></div>
+          <div class="tag-list" id="achievementsList">
+            <div class="muted-empty">Odblokuj osiągnięcia podczas gry!</div>
           </div>
         </div>
 
@@ -1177,6 +1185,45 @@
       /* -----------------------------
          Catalog: Threads & Upgrades
       ----------------------------- */
+      
+      /* -----------------------------
+         Achievements (persisted in localStorage)
+      ----------------------------- */
+      const ACH_KEY = "neon_bar_achievements_v1";
+      const ACHIEVEMENTS = [
+        { id: "cat_dad", emoji: "😺", title: "Koci Tata", desc: "Adoptuj kota „Neona”" },
+        { id: "ekipa_served", emoji: "🍻", title: "Wierni Kumple", desc: "Obsłuż pełny zestaw Ekipy (Mati, Domin, Blady i Koni)" },
+        { id: "chef_zero_waste", emoji: "🍔", title: "Szef Kuchni", desc: "Zakończ czwartek bez zmarnowanych burgerów" },
+        { id: "karaoke_king", emoji: "🎤", title: "Król Karaoke", desc: "Przetrwaj środę z Klimatem ≥ 90" },
+        { id: "no_bribe", emoji: "🕶️", title: "Nieugięty", desc: "Zamknij zemstę „Borsuka”" },
+        { id: "week_one", emoji: "🏆", title: "Tydzień za mną", desc: "Ukończ wszystkie 7 nocy" },
+        { id: "full_upgrades", emoji: "💎", title: "Full Lokal", desc: "Kup wszystkie 6 stałych ulepszeń" },
+        { id: "grade_s", emoji: "⭐", title: "Legenda Dzielnicy", desc: "Zdobądź ocenę końcową S" }
+      ];
+
+      function loadAchievements() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(ACH_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+      function saveAchievements(list) {
+        try { localStorage.setItem(ACH_KEY, JSON.stringify(list)); } catch {}
+      }
+      function unlockAchievement(id) {
+        const list = loadAchievements();
+        if (list.includes(id)) return;
+        const ach = ACHIEVEMENTS.find(a => a.id === id);
+        if (!ach) return;
+        list.push(id);
+        saveAchievements(list);
+        addLog(`🏅 Osiągnięcie: ${ach.title}!`);
+        showToast(`🏅 Odblokowano: ${ach.emoji} ${ach.title}!`, "var(--amber)");
+        sfx.night();
+      }
+
       const THREAD_META = {
         dj_echo: { label: "DJ Echo czeka na wieczór klubowy", tone: "good" },
         borsuk_paid: { label: "Układ z „Borsukiem” (opłacony)", tone: "neutral" },
@@ -2959,6 +3006,11 @@
         }
         if (choice.addThread && !state.threads.includes(choice.addThread)) {
           state.threads.push(choice.addThread);
+          if (choice.addThread === "kot_barowy") unlockAchievement("cat_dad");
+        }
+        if (choice.removeThread === "borsuk_angry") unlockAchievement("no_bribe");
+        if (state.currentCard.id === "ekipa_mati" && choice.stock && choice.stock.beer === 4 && choice.stock.shot === 4 && choice.stock.cigs === 2) {
+          unlockAchievement("ekipa_served");
         }
 
         addLog(`${state.currentCard.name}: ${fromTimeout ? "[Czas minął] " : ""}${choice.msg || choice.label}`);
@@ -3017,6 +3069,8 @@
         // Burgery psują się na wejściu do weekendu (koniec Czwartku -> Piątek)
         state.nightSpoiledBurgers = 0;
         const dayOfWeek = ((state.night - 1) % 7) + 1;
+        if (dayOfWeek === 4 && (state.stock.burger || 0) === 0) unlockAchievement("chef_zero_waste");
+        if (dayOfWeek === 3 && state.vibe >= 90) unlockAchievement("karaoke_king");
         if (dayOfWeek === 4 && (state.stock.burger || 0) > 0) {
           const spoiled = Math.ceil(state.stock.burger / 2);
           state.stock.burger = Math.max(0, state.stock.burger - spoiled);
@@ -3065,6 +3119,8 @@
 
         if (!state.endless && state.night >= MAX_NIGHTS) {
           state.mode = "win";
+          unlockAchievement("week_one");
+          if (getGrade() === "S") unlockAchievement("grade_s");
           sfx.night();
           saveBest(state.money);
         } else {
@@ -3141,6 +3197,7 @@
         }
         state.money -= upg.cost;
         state.upgrades.push(id);
+        if (state.upgrades.length >= UPGRADES.length) unlockAchievement("full_upgrades");
         addLog(`Ulepszenie baru: ${upg.name}!`);
         showToast(`Kupiono: ${upg.name}!`, "var(--green)");
         sfx.cash();
@@ -3305,6 +3362,14 @@
           bBadge.style.color = "var(--muted)";
           bList.innerHTML = `<div class="muted-empty">Brak ochrony. Możesz wynająć Kafara na 1 noc w hurtowni.</div>`;
         }
+
+        // Achievements
+        const achUnlocked = loadAchievements();
+        document.getElementById("achCount").textContent = `${achUnlocked.length}/${ACHIEVEMENTS.length}`;
+        document.getElementById("achievementsList").innerHTML = ACHIEVEMENTS.map(a => {
+          const done = achUnlocked.includes(a.id);
+          return `<div class="tag-item ${done ? "upgrade" : ""}" style="${done ? "" : "opacity:0.48;background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.1);color:var(--muted);"}" title="${a.desc}"><span>${done ? a.emoji : "🔒"}</span><span><strong>${a.title}</strong> — ${a.desc}</span></div>`;
+        }).join("");
 
         // Log
         const lList = document.getElementById("logList");
