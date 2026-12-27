@@ -1,0 +1,2269 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Bar — Nocna Zmiana</title>
+  <style>
+    :root {
+      --bg: #070914;
+      --bg-elev: rgba(15, 20, 42, 0.88);
+      --bg-card: linear-gradient(160deg, rgba(20, 26, 56, 0.96), rgba(11, 14, 32, 0.98));
+      --border: rgba(100, 125, 220, 0.24);
+      --text: #eef2ff;
+      --muted: #9aa6cf;
+      --cyan: #22d3ee;
+      --pink: #f43f8e;
+      --amber: #fbbf24;
+      --green: #34d399;
+      --red: #fb7185;
+      --purple: #a78bfa;
+      --shadow-neon: 0 0 28px rgba(34, 211, 238, 0.14), 0 0 56px rgba(244, 63, 142, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 45% at 15% 0%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 10%, rgba(244, 63, 142, 0.13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(167, 139, 250, 0.10), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-neon);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.25), rgba(244,63,142,0.28));
+      border: 1px solid rgba(34,211,238,0.45);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 0 18px rgba(34,211,238,0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #67e8f9, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill.cyan { border-color: rgba(34,211,238,0.45); color: #a5f3fc; }
+    .pill.pink { border-color: rgba(244,63,142,0.45); color: #fbcfe8; }
+    .pill.amber { border-color: rgba(251,191,36,0.45); color: #fde68a; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(34,211,238,0.1);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card.danger {
+      border-color: rgba(251, 113, 133, 0.75);
+      box-shadow: 0 0 18px rgba(251, 113, 133, 0.25);
+      animation: pulseWarn 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { border-color: rgba(251, 113, 133, 0.55); }
+      50% { border-color: rgba(251, 113, 133, 1); }
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .preview-delta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .preview-delta.show { opacity: 1; }
+    .preview-delta.pos { color: var(--green); }
+    .preview-delta.neg { color: var(--red); }
+
+    .bar-track {
+      margin-top: 7px;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Workspace */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* Card Stage */
+    .stage {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-neon);
+    }
+
+    .progress-bar-shift {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .progress-bar-shift > div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      transition: width 0.4s ease;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(115, 145, 255, 0.32);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      animation: cardIn 0.28s cubic-bezier(0.2, 0.85, 0.32, 1.15);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .badge.klient { background: rgba(34,211,238,0.14); border-color: rgba(34,211,238,0.45); color: #67e8f9; }
+    .badge.vip { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.5); color: #fde68a; }
+    .badge.incydent { background: rgba(244,63,142,0.16); border-color: rgba(244,63,142,0.5); color: #fda4af; }
+    .badge.watek { background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.5); color: #ddd6fe; }
+    .badge.okazja { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.45); color: #a7f3d0; }
+
+    .card-body {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 88px;
+      height: 88px;
+      min-width: 88px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.12), rgba(0,0,0,0.35));
+      box-shadow: inset 0 0 22px rgba(34,211,238,0.14);
+      position: relative;
+    }
+
+    .card-title-group h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .card-role {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: #dbe3ff;
+    }
+
+    /* Choices */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(130, 155, 240, 0.28);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: rgba(34, 211, 238, 0.11);
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.18);
+      transform: translateX(3px);
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .choice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .choice-key {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.09);
+      color: #cbd5ff;
+      margin-right: 6px;
+    }
+
+    .choice-effects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-left: 28px;
+    }
+
+    .fx {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+    }
+    .fx.pos { color: #6ee7b7; background: rgba(52,211,153,0.12); }
+    .fx.neg { color: #fda4af; background: rgba(244,63,142,0.13); }
+    .fx.cost { color: #fde68a; background: rgba(251,191,36,0.13); }
+    .fx.thread { color: #ddd6fe; background: rgba(167,139,250,0.18); }
+
+    /* Feedback Toast inside stage */
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: rgba(12, 16, 36, 0.96);
+      border: 1px solid rgba(34,211,238,0.55);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.55), 0 0 20px rgba(34,211,238,0.22);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+      z-index: 50;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+    }
+
+    .panel-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stock-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stock-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stock-item.empty {
+      border-color: rgba(251,113,133,0.6);
+      background: rgba(251,113,133,0.09);
+    }
+
+    .stock-emoji { font-size: 1.25rem; }
+    .stock-num { font-size: 1.15rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stock-label { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
+    .tag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tag-item {
+      font-size: 0.78rem;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(167,139,250,0.12);
+      border: 1px solid rgba(167,139,250,0.32);
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.3;
+    }
+    .tag-item.upgrade {
+      background: rgba(52,211,153,0.11);
+      border-color: rgba(52,211,153,0.32);
+      color: #a7f3d0;
+    }
+    .tag-item.bad {
+      background: rgba(244,63,142,0.12);
+      border-color: rgba(244,63,142,0.36);
+      color: #fecdd3;
+    }
+
+    .muted-empty {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-item {
+      font-size: 0.76rem;
+      color: #c7d2fe;
+      line-height: 1.35;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .log-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Intro / Shop / End Views */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 10px;
+    }
+
+    .hero-neon {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #67e8f9, #f472b6, #fde047);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(34,211,238,0.28);
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: #cfd8ff;
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .rules-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 580px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, #06b6d4, #ec4899);
+      border: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 13px 28px;
+      border-radius: 12px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.32), 0 0 18px rgba(34, 211, 238, 0.25);
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.42), 0 0 24px rgba(34, 211, 238, 0.35);
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .secondary-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(34,211,238,0.1);
+    }
+
+    /* Shop */
+    .shop-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .shop-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .shop-summary .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .shop-summary .v { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .shop-item {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shop-item h4 { font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+    .shop-item p { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+
+    .buy-btn {
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(34,211,238,0.45);
+      background: rgba(34,211,238,0.12);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #a5f3fc;
+    }
+    .buy-btn:hover:not(:disabled) {
+      background: rgba(34,211,238,0.24);
+    }
+    .buy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .hint-keys {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding-bottom: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .shop-summary { grid-template-columns: repeat(2, 1fr); }
+      .shop-grid { grid-template-columns: 1fr; }
+      .card-body { flex-direction: column; text-align: center; }
+      .choice-effects { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🍸</div>
+        <div>
+          <h1>Neon Bar — Nocna Zmiana</h1>
+          <small>Edycja HTML • Karciany symulator baru</small>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="pill cyan" id="pillNight">🌙 Noc 1 / 5</span>
+        <span class="pill pink" id="pillCard">🃏 Karta 0 / 6</span>
+        <span class="pill amber" id="pillBest">🏆 Rekord: 0 zł</span>
+        <button class="icon-btn" id="btnSound" title="Włącz / wyłącz dźwięk">🔊 Dźwięk</button>
+        <button class="icon-btn" id="btnRestart" title="Zacznij od nowa">↻ Reset</button>
+      </div>
+    </header>
+
+    <!-- Core Metrics -->
+    <section class="stats-grid" aria-label="Statystyki baru">
+      <div class="stat-card" id="statMoneyCard">
+        <div class="stat-head"><span>💰 Kasa</span><span>cel &gt; 0 zł</span></div>
+        <div class="stat-val">
+          <span id="valMoney">130 zł</span>
+          <span class="preview-delta" id="prevMoney"></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barMoney" style="width: 45%; background: linear-gradient(90deg,#fbbf24,#f59e0b);"></div></div>
+      </div>
+
+      <div class="stat-card" id="statVibeCard">
+        <div class="stat-head"><span>🎵 Klimat</span><span>0–100</span></div>
+        <div class="stat-val">
+          <span id="valVibe">60</span>
+          <span class="preview-delta" id="prevVibe"></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barVibe" style="width: 60%; background: linear-gradient(90deg,#22d3ee,#a78bfa);"></div></div>
+      </div>
+
+      <div class="stat-card" id="statOrderCard">
+        <div class="stat-head"><span>🛡️ Porządek</span><span>0–100</span></div>
+        <div class="stat-val">
+          <span id="valOrder">65</span>
+          <span class="preview-delta" id="prevOrder"></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barOrder" style="width: 65%; background: linear-gradient(90deg,#34d399,#22d3ee);"></div></div>
+      </div>
+
+      <div class="stat-card" id="statRepCard">
+        <div class="stat-head"><span>⭐ Reputacja</span><span>0–100</span></div>
+        <div class="stat-val">
+          <span id="valRep">40</span>
+          <span class="preview-delta" id="prevRep"></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barRep" style="width: 40%; background: linear-gradient(90deg,#f43f8e,#fbbf24);"></div></div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <section class="stage" id="stage">
+        <div class="progress-bar-shift"><div id="shiftProgress" style="width:0%"></div></div>
+        <div id="stageContent"></div>
+      </section>
+
+      <aside class="sidebar">
+        <!-- Inventory -->
+        <div class="panel">
+          <div class="panel-title"><span>📦 Magazyn</span><span id="stockWarn" style="color:var(--red)"></span></div>
+          <div class="stock-list">
+            <div class="stock-item" id="stkBeerBox">
+              <div class="stock-emoji">🍺</div>
+              <div class="stock-num" id="stkBeer">6</div>
+              <div class="stock-label">Piwo</div>
+            </div>
+            <div class="stock-item" id="stkDrinkBox">
+              <div class="stock-emoji">🍸</div>
+              <div class="stock-num" id="stkDrink">4</div>
+              <div class="stock-label">Drinki</div>
+            </div>
+            <div class="stock-item" id="stkSnackBox">
+              <div class="stock-emoji">🥨</div>
+              <div class="stock-num" id="stkSnack">4</div>
+              <div class="stock-label">Przekąski</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Threads / Consequences -->
+        <div class="panel">
+          <div class="panel-title"><span>🧵 Aktywne wątki</span><span id="threadCount">0</span></div>
+          <div class="tag-list" id="threadsList">
+            <div class="muted-empty">Brak otwartych wątków. Twoje decyzje uruchomią dalsze zdarzenia.</div>
+          </div>
+        </div>
+
+        <!-- Upgrades -->
+        <div class="panel">
+          <div class="panel-title"><span>⚡ Ulepszenia lokalu</span><span id="upgradeCount">0/5</span></div>
+          <div class="tag-list" id="upgradesList">
+            <div class="muted-empty">Kup ulepszenia w hurtowni po zakończeniu nocy.</div>
+          </div>
+        </div>
+
+        <!-- Log -->
+        <div class="panel">
+          <div class="panel-title"><span>📝 Dziennik zmiany</span></div>
+          <div class="log-list" id="logList">
+            <div class="muted-empty">Gotowy na otwarcie Neon Baru.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      Skróty klawiszowe: <strong>1 / 2 / 3</strong> wybiera decyzję • Działa w 100% offline w jednym pliku HTML.
+    </footer>
+  </div>
+
+  <div class="toast-bar" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         Web Audio SFX (no external assets)
+      ----------------------------- */
+      let audioCtx = null;
+      let soundOn = true;
+
+      function ensureAudio() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, type = "sine", vol = 0.06, slideTo = null) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
+        }
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur + 0.02);
+      }
+
+      const sfx = {
+        click: () => playTone(520, 0.06, "triangle", 0.04, 680),
+        cash: () => {
+          playTone(660, 0.08, "sine", 0.055);
+          setTimeout(() => playTone(880, 0.14, "sine", 0.055), 65);
+        },
+        warn: () => playTone(210, 0.18, "sawtooth", 0.045, 130),
+        night: () => {
+          playTone(392, 0.12, "triangle", 0.05);
+          setTimeout(() => playTone(523, 0.14, "triangle", 0.05), 110);
+          setTimeout(() => playTone(659, 0.22, "triangle", 0.05), 220);
+        },
+        lose: () => {
+          playTone(260, 0.2, "sawtooth", 0.05, 190);
+          setTimeout(() => playTone(180, 0.35, "sawtooth", 0.05, 110), 190);
+        }
+      };
+
+      /* -----------------------------
+         Catalog: Threads & Upgrades
+      ----------------------------- */
+      const THREAD_META = {
+        dj_echo: { label: "DJ Echo czeka na wieczór klubowy", tone: "good" },
+        borsuk_paid: { label: "Układ z „Borsukiem” (opłacony)", tone: "neutral" },
+        borsuk_angry: { label: "Zemsta gangu „Borsuka”", tone: "bad" },
+        sanepid_bribe: { label: "Ślad łapówki dla sanepidu", tone: "bad" },
+        krytyk_ok: { label: "Pozytywna recenzja w druku", tone: "good" },
+        zly_browar: { label: "Trefna partia piwa w beczkach", tone: "bad" },
+        kot_barowy: { label: "Maskotka baru: kot „Neon”", tone: "good" },
+        vip_polecenie: { label: "VIP obiecał przyprowadzić znajomych", tone: "good" }
+      };
+
+      const UPGRADES = [
+        {
+          id: "nalewak",
+          name: "Szybki Nalewak",
+          emoji: "⚡",
+          cost: 85,
+          desc: "+8 zł napiwku za każdą sprzedaną kartę z Piwem lub Drinkiem."
+        },
+        {
+          id: "audio",
+          name: "System Audio Pro",
+          emoji: "🎛️",
+          cost: 95,
+          desc: "+5 Klimatu automatycznie na koniec każdej nocy."
+        },
+        {
+          id: "ochroniarz",
+          name: "Ochroniarz „Kafar”",
+          emoji: "🦍",
+          cost: 110,
+          desc: "Zmniejsza wszystkie straty Porządku o 40%."
+        },
+        {
+          id: "neon2",
+          name: "Neonowy Szyld 2.0",
+          emoji: "✨",
+          cost: 100,
+          desc: "+6 Reputacji na koniec nocy i częstsze wizyty VIP-ów."
+        },
+        {
+          id: "kredens",
+          name: "Kredens VIP",
+          emoji: "🥂",
+          cost: 120,
+          desc: "Co noc darmowy +1 Drink i +1 Piwo do magazynu."
+        }
+      ];
+
+      /* -----------------------------
+         Deck of Cards (polish, branching threads)
+      ----------------------------- */
+      function buildCards() {
+        return [
+          {
+            id: "student_beer",
+            category: "klient",
+            emoji: "🧑‍💻",
+            name: "Kacper",
+            role: "Student po kolokwium",
+            text: "„Stary, właśnie zaliczyłem algorytmy! Masz coś zimnego z kija i może jakieś orzeszki?”",
+            choices: [
+              {
+                label: "Zimne piwo + przekąska",
+                stock: { beer: 1, snack: 1 },
+                fx: { money: 34, vibe: 6, rep: 3 },
+                msg: "Kacper szczęśliwy, zostawił niezły napiwek."
+              },
+              {
+                label: "Samo piwo",
+                stock: { beer: 1 },
+                fx: { money: 22, vibe: 3 },
+                msg: "Szybka obsługa przy barze."
+              },
+              {
+                label: "Szklanka wody i „gratulacje”",
+                fx: { vibe: -4, rep: -2 },
+                msg: "Kacper wzruszył ramionami i poszedł obok."
+              }
+            ]
+          },
+          {
+            id: "biznes_drink",
+            category: "vip",
+            emoji: "👩‍💼",
+            name: "Marta Nowak",
+            role: "Dyrektorka z korpo",
+            text: "„Miałam okropny dzień. Potrzebuję mocnego neonowego drinka i chwili spokoju.”",
+            choices: [
+              {
+                label: "Autorski drink na koszt klasy",
+                stock: { drink: 1 },
+                fx: { money: 44, vibe: 4, rep: 6 },
+                msg: "Marta zachwycona — wróci z zespołem!"
+              },
+              {
+                label: "Przekąska zamiast alkoholu",
+                stock: { snack: 1 },
+                fx: { money: 18, vibe: 1 },
+                msg: "Doceniła gest, ale wolałaby drinka."
+              },
+              {
+                label: "Odmów — „za duży ruch”",
+                fx: { vibe: -5, rep: -6 },
+                msg: "Marta wyszła z wyraźnym niesmakiem."
+              }
+            ]
+          },
+          {
+            id: "dj_intro",
+            category: "watek",
+            emoji: "🎧",
+            name: "DJ Echo",
+            role: "Lokalny producent synthwave",
+            text: "„Słyszałem, że macie fajne głośniki. Daj mi drinka, a w kolejną noc zagram set, który ściągnie pół miasta.”",
+            uniqueOnce: true,
+            choices: [
+              {
+                label: "Zrób drinka i dogadajcie imprezę",
+                stock: { drink: 1 },
+                fx: { vibe: 8, rep: 5 },
+                addThread: "dj_echo",
+                msg: "Wątek otwarty: DJ Echo zagra dla Ciebie!"
+              },
+              {
+                label: "Zapłać zaliczkę 25 zł",
+                fx: { money: -25, vibe: 5, rep: 6 },
+                addThread: "dj_echo",
+                msg: "DJ Echo wpisany w grafik — szykuje się hit."
+              },
+              {
+                label: "Podziękuj — „nie dzisiaj”",
+                fx: { vibe: -3 },
+                msg: "DJ Echo wzruszył ramionami i ruszył do konkurencji."
+              }
+            ]
+          },
+          {
+            id: "dj_payoff",
+            category: "watek",
+            emoji: "🎚️",
+            name: "Wielka Noc DJ Echo",
+            role: "Finał wątku • Pełny lokal!",
+            requiresThread: "dj_echo",
+            text: "Kolejka pod drzwiami! DJ Echo rozkręca neonowy set, a ludzie zamawiają kolejkę za kolejką.",
+            choices: [
+              {
+                label: "Otwórz magazyn na pełnych obrotach!",
+                stock: { beer: 2, drink: 1 },
+                fx: { money: 82, vibe: 14, order: -8, rep: 12 },
+                removeThread: "dj_echo",
+                msg: "Legendarna noc! Kasa pęka w szwach!"
+              },
+              {
+                label: "Spokojniejszy set i pełna kontrola",
+                stock: { beer: 1 },
+                fx: { money: 48, vibe: 9, rep: 8 },
+                removeThread: "dj_echo",
+                msg: "Świetny klimat bez bałaganu!"
+              }
+            ]
+          },
+          {
+            id: "borsuk_intro",
+            category: "incydent",
+            emoji: "🕶️",
+            name: "„Borsuk”",
+            role: "Cień z dzielnicy portowej",
+            text: "„Ładny lokal, barmanie. Szkoda, żeby ktoś przez przypadek stłukł ten neon. 35 zł za święty spokój?”",
+            uniqueOnce: true,
+            choices: [
+              {
+                label: "Zapłać haracz (35 zł)",
+                fx: { money: -35, order: 4, rep: -4 },
+                addThread: "borsuk_paid",
+                msg: "„Borsuk” kiwnął głową. Na razie spokój..."
+              },
+              {
+                label: "Wyrzuć go z baru!",
+                fx: { order: -12, vibe: 6, rep: 8 },
+                addThread: "borsuk_angry",
+                msg: "Odważnie! Goście klaszczą, ale „Borsuk” tego nie zapomni."
+              },
+              {
+                label: "Postaw piwo i negocjuj",
+                stock: { beer: 1 },
+                fx: { money: -15, order: -4, rep: 2 },
+                msg: "Zniżył głos, wypił piwo i wyszedł bez groźby."
+              }
+            ]
+          },
+          {
+            id: "borsuk_revenge",
+            category: "watek",
+            emoji: "💥",
+            name: "Wizyta ludzi „Borsuka”",
+            role: "Konsekwencja decyzji",
+            requiresThread: "borsuk_angry",
+            text: "Dwóch osiłków przewraca stolik i krzyczy, że masz pozdrowienia od „Borsuka”. Goście się rozbiegają!",
+            choices: [
+              {
+                label: "Zadzwoń po patrol i posprzątaj",
+                fx: { money: -20, order: -12, vibe: -10, rep: 4 },
+                removeThread: "borsuk_angry",
+                msg: "Policja zakończyła sprawę. Straty bolesne, ale to koniec."
+              },
+              {
+                label: "Rozwiąż to własnoręcznie przy drzwiach",
+                fx: { order: -16, vibe: 2, rep: 10 },
+                removeThread: "borsuk_angry",
+                msg: "Chaos przy wejściu, ale zdobyłeś szacunek całej ulicy."
+              },
+              {
+                label: "Zapłać teraz 45 zł za rozejm",
+                fx: { money: -45, order: 2, rep: -5 },
+                removeThread: "borsuk_angry",
+                msg: "Sprawa zamknięta pieniędzmi."
+              }
+            ]
+          },
+          {
+            id: "borsuk_extort2",
+            category: "watek",
+            emoji: "💰",
+            name: "Kolejna rata dla „Borsuka”",
+            role: "Konsekwencja układu",
+            requiresThread: "borsuk_paid",
+            text: "Człowiek „Borsuka” staje przy barze. „Skoro raz zapłaciłeś, to znaczy, że cię stać. Jeszcze 30 zł?”",
+            choices: [
+              {
+                label: "Zerwij układ i pokaż mu drzwi",
+                fx: { order: -10, rep: 7 },
+                removeThread: "borsuk_paid",
+                addThread: "borsuk_angry",
+                msg: "Koniec płacenia. Może jeszcze wrócić!"
+              },
+              {
+                label: "Zapłać ponownie 30 zł",
+                fx: { money: -30, order: 5, rep: -3 },
+                msg: "Spokój utrzymany, ale kasa chudnie."
+              }
+            ]
+          },
+          {
+            id: "brawl",
+            category: "incydent",
+            emoji: "🥊",
+            name: "Bójka przy automacie",
+            role: "Nagły incydent",
+            text: "Dwóch kibiców kłóci się o wynik meczu i zaczyna się przepychanka. Kufel właśnie poleciał w stronę lustra!",
+            choices: [
+              {
+                label: "Stanowcza interwencja i wyproszenie obu",
+                fx: { order: -8, vibe: -4, rep: 4 },
+                msg: "Udało się opanować sytuację zanim doszło do demolki."
+              },
+              {
+                label: "Spokój za darmową przekąskę",
+                stock: { snack: 1 },
+                fx: { order: -2, vibe: 4 },
+                msg: "Śmiech rozładował napięcie — zadziałało!"
+              },
+              {
+                label: "Zignoruj — sami przestaną",
+                fx: { order: -18, vibe: -10, money: -15 },
+                msg: "Rozbite szkło i rachunek za naprawę."
+              }
+            ]
+          },
+          {
+            id: "critic",
+            category: "vip",
+            emoji: "📝",
+            name: "Adam Krawczyk",
+            role: "Krytyk z bloga „Nocne Miasto”",
+            text: "Siedzi w kącie z notatnikiem. Zamawia autorskiego drinka i patrzy na czystość blatu.",
+            uniqueOnce: true,
+            choices: [
+              {
+                label: "Perfekcyjny drink + przekąska",
+                stock: { drink: 1, snack: 1 },
+                fx: { money: 36, rep: 12, vibe: 5 },
+                addThread: "krytyk_ok",
+                msg: "Krytyk uśmiechnął się i zanotował coś grubym markerem!"
+              },
+              {
+                label: "Szybkie piwo bez ceregieli",
+                stock: { beer: 1 },
+                fx: { money: 20, rep: 2 },
+                msg: "Przeciętnie, ale bez wpadki."
+              },
+              {
+                label: "Brak obsługi — „nie mamy czasu”",
+                fx: { rep: -10, vibe: -4 },
+                msg: "Adam wyszedł z kwaśną miną."
+              }
+            ]
+          },
+          {
+            id: "critic_review",
+            category: "watek",
+            emoji: "🌟",
+            name: "Recenzja opublikowana!",
+            role: "Efekt wizyty krytyka",
+            requiresThread: "krytyk_ok",
+            text: "Twój bar trafił na pierwszą stronę „Nocnego Miasta”! Nowi goście szturmują lokal.",
+            choices: [
+              {
+                label: "Przywitaj nowych klientów uśmiechem",
+                fx: { money: 55, rep: 10, vibe: 10 },
+                removeThread: "krytyk_ok",
+                msg: "Świetna prasa! Reputacja i kasa idą w górę!"
+              }
+            ]
+          },
+          {
+            id: "cat_stray",
+            category: "okazja",
+            emoji: "🐈‍⬛",
+            name: "Czarny kot pod neonem",
+            role: "Nocny przybłęda",
+            text: "Przemoknięty kot wślizguje się przez uchylone drzwi i patrzy błagalnie na półkę z przekąskami.",
+            uniqueOnce: true,
+            choices: [
+              {
+                label: "Nakarm i adoptuj jako maskotkę",
+                stock: { snack: 1 },
+                fx: { vibe: 12, rep: 5, order: -2 },
+                addThread: "kot_barowy",
+                msg: "Kot dostał imię „Neon” — goście go uwielbiają!"
+              },
+              {
+                label: "Wypuść go delikatnie na zewnątrz",
+                fx: { vibe: -2, order: 2 },
+                msg: "Lokal pozostaje sterylnie czysty."
+              }
+            ]
+          },
+          {
+            id: "cat_moment",
+            category: "watek",
+            emoji: "😺",
+            name: "Kot „Neon” robi show",
+            role: "Maskotka baru",
+            requiresThread: "kot_barowy",
+            text: "Kot zasnął na ciepłym wzmacniaczu. Turyści robią zdjęcia i wrzucają extra napiwki do słoika!",
+            choices: [
+              {
+                label: "Zbierz napiwki ze słoika",
+                fx: { money: 32, vibe: 9, rep: 5 },
+                msg: "Ten kot sam na siebie zarabia!"
+              }
+            ]
+          },
+          {
+            id: "sanepid",
+            category: "incydent",
+            emoji: "📋",
+            name: "Nocna kontrola sanepidu",
+            role: "Urzędnik z latarką",
+            text: "„Dobry wieczór. Sprawdzimy magazyn i lód w barze. Chyba że… chcemy to jakoś przyspieszyć?”",
+            uniqueOnce: true,
+            choices: [
+              {
+                label: "Uczciwa kontrola i porządek",
+                fx: { order: 6, rep: 8, vibe: -4 },
+                msg: "Protokół czysty! Pełen profesjonalizm."
+              },
+              {
+                label: "Połóż 25 zł w kopercie",
+                fx: { money: -25, order: -4, rep: -6 },
+                addThread: "sanepid_bribe",
+                msg: "Kontroler wyszedł, ale ten ślad może wrócić..."
+              },
+              {
+                label: "Powiedz, żeby przyszedł rano",
+                fx: { order: -12, money: -20, rep: -4 },
+                msg: "Mandat za utrudnianie kontroli."
+              }
+            ]
+          },
+          {
+            id: "sanepid_followup",
+            category: "watek",
+            emoji: "🚨",
+            name: "Druga kontrola z biura",
+            role: "Konsekwencja łapówki",
+            requiresThread: "sanepid_bribe",
+            text: "Nowy inspektor pyta o poprzedni protokół. Widać, że ktoś w urzędzie zaczął węszyć.",
+            choices: [
+              {
+                label: "Zapłać karę administracyjną (50 zł)",
+                fx: { money: -50, order: 4, rep: -4 },
+                removeThread: "sanepid_bribe",
+                msg: "Kosztowna nauczka, sprawa zamknięta."
+              },
+              {
+                label: "Pokaż wzorowy porządek i idź w zaparte",
+                fx: { order: -14, rep: -8, vibe: -6 },
+                removeThread: "sanepid_bribe",
+                msg: "Wpisali cię na czarną listę, ale kasa ocalała."
+              }
+            ]
+          },
+          {
+            id: "shady_keg",
+            category: "okazja",
+            emoji: "🚚",
+            name: "„Szybki Marek”",
+            role: "Podejrzany dostawca",
+            text: "„Mam tanie beczki piwa prosto z vana. 3 sztuki za 18 zł. Nie pytaj o datę ważności!”",
+            choices: [
+              {
+                label: "Biorę! Taniocha!",
+                fx: { money: -18, beer: 3 },
+                addThread: "zly_browar",
+                msg: "Magazyn pełny, ale piwo ma dziwny posmak..."
+              },
+              {
+                label: "Kup normalną partię (24 zł za 2 piwa)",
+                fx: { money: -24, beer: 2, rep: 2 },
+                msg: "Pewny towar, spokojna głowa."
+              },
+              {
+                label: "Odmów",
+                fx: {},
+                msg: "Marek odjechał z piskiem opon."
+              }
+            ]
+          },
+          {
+            id: "bad_beer",
+            category: "watek",
+            emoji: "🤢",
+            name: "Skarga na kwaśne piwo!",
+            role: "Konsekwencja taniej dostawy",
+            requiresThread: "zly_browar",
+            text: "Klient odstawia kufel z krzykiem: „Co to jest?! Smakuje jak ocet!”",
+            choices: [
+              {
+                label: "Wymień na drinka i przeproś",
+                stock: { drink: 1 },
+                fx: { rep: -2, vibe: -2 },
+                removeThread: "zly_browar",
+                msg: "Załagodziłeś sytuację, trefna beczka wyleciała do kosza."
+              },
+              {
+                label: "Zwróć 30 zł i zrób przerwę techniczną",
+                fx: { money: -30, order: 2, rep: -4 },
+                removeThread: "zly_browar",
+                msg: "Bolesna strata, ale opinia nie runęła."
+              }
+            ]
+          },
+          {
+            id: "couple_date",
+            category: "klient",
+            emoji: "💑",
+            name: "Ania i Tomek",
+            role: "Pierwsza randka",
+            text: "„Polecisz nam coś wyjątkowego? Mamy dobry humor i chcemy zostać trochę dłużej.”",
+            choices: [
+              {
+                label: "Dwa drinki z neonową palemką",
+                stock: { drink: 2 },
+                fx: { money: 68, vibe: 10, rep: 7 },
+                msg: "Tomek zostawił wielki napiwek!"
+              },
+              {
+                label: "Piwo i przekąska na pół",
+                stock: { beer: 1, snack: 1 },
+                fx: { money: 34, vibe: 5, rep: 2 },
+                msg: "Przyjemny wieczór bez szaleństw."
+              },
+              {
+                label: "Wskazać wolny stolik (bez zamówienia)",
+                fx: { vibe: 1 },
+                msg: "Posiedzieli chwilę i wyszli."
+              }
+            ]
+          },
+          {
+            id: "driver_snacks",
+            category: "klient",
+            emoji: "🚕",
+            name: "Zbyszek",
+            role: "Kierowca nocnego taxi",
+            text: "„Alkoholu nie tykam — jestem w trasie. Ale zgłodniałem jak wilk, rzucisz jakieś przekąski?”",
+            choices: [
+              {
+                label: "Podwójna porcja przekąsek",
+                stock: { snack: 2 },
+                fx: { money: 36, rep: 5, vibe: 3 },
+                msg: "Zbyszek obiecał podwozić klientów prosto pod Twój bar!"
+              },
+              {
+                label: "Jedna porcja na wynos",
+                stock: { snack: 1 },
+                fx: { money: 19, rep: 2 },
+                msg: "Szybki zarobek w nocnym okienku."
+              },
+              {
+                label: "Niestety, kuchnia zamknięta",
+                fx: { rep: -2 },
+                msg: "Zbyszek pojechał na stację benzynową."
+              }
+            ]
+          },
+          {
+            id: "neon_flicker",
+            category: "incydent",
+            emoji: "💡",
+            name: "Awaria neonu „BAR”",
+            role: "Usterka techniczna",
+            text: "Litera „B” mruga i iskrzy nad wejściem. Jeśli zgaśnie, z daleka będziesz wyglądać jak zamknięty sklep.",
+            choices: [
+              {
+                label: "Wezwij elektryka od ręki (25 zł)",
+                fx: { money: -25, vibe: 7, rep: 4 },
+                msg: "Neon świeci mocniej niż kiedykolwiek!"
+              },
+              {
+                label: "Prowizorka taśmą izolacyjną",
+                fx: { order: -4, vibe: -5 },
+                msg: "Mruga dalej, ale jakoś działa."
+              }
+            ]
+          },
+          {
+            id: "musician",
+            category: "okazja",
+            emoji: "🎸",
+            name: "Ola „Struna”",
+            role: "Gitarzystka uliczna",
+            text: "„Mogę zagrać akustyczny set na 20 minut. Nie chcę kasy — wystarczy jedno piwo i kapelusz przy barze.”",
+            choices: [
+              {
+                label: "Daj piwo i rozkręć koncert",
+                stock: { beer: 1 },
+                fx: { money: 20, vibe: 12, rep: 6 },
+                msg: "Cudowna atmosfera! Ludzie śpiewali refren."
+              },
+              {
+                label: "Dziś puszczamy tylko playlistę",
+                fx: { vibe: -2, order: 3 },
+                msg: "Spokojny wieczór bez niespodzianek."
+              }
+            ]
+          },
+          {
+            id: "vip_promoter",
+            category: "vip",
+            emoji: "🥂",
+            name: "Wiktor",
+            role: "Organizator afterparty",
+            text: "„Szukam miejscówki na weekend. Jak masz dobry zapas i styl, przyprowadzę ekipę z wysokim budżetem.”",
+            choices: [
+              {
+                label: "Zaserwuj drinka VIP i pokaż lokal",
+                stock: { drink: 1 },
+                fx: { money: 38, rep: 9, vibe: 6 },
+                addThread: "vip_polecenie",
+                msg: "Wiktor wpisany do kontaktów VIP!"
+              },
+              {
+                label: "Podrzuć wizytówkę",
+                fx: { rep: 2 },
+                msg: "Może zadzwoni innym razem."
+              }
+            ]
+          },
+          {
+            id: "vip_crew",
+            category: "watek",
+            emoji: "🎉",
+            name: "Ekipa Wiktora wchodzi!",
+            role: "Finał polecenia VIP",
+            requiresThread: "vip_polecenie",
+            text: "Grupa modnie ubranych gości zajmuje lożę i od progu prosi o kolejkę dla wszystkich.",
+            choices: [
+              {
+                label: "Pełny serwis (1 Piwo + 1 Drink + 1 Przekąska)",
+                stock: { beer: 1, drink: 1, snack: 1 },
+                fx: { money: 92, vibe: 11, rep: 10, order: -4 },
+                removeThread: "vip_polecenie",
+                msg: "Znakomity rachunek — właśnie po to otworzyłeś ten lokal!"
+              },
+              {
+                label: "Skromny poczęstunek (1 Piwo)",
+                stock: { beer: 1 },
+                fx: { money: 38, vibe: 4, rep: 3 },
+                removeThread: "vip_polecenie",
+                msg: "Trochę mniej niż liczyli, ale wciąż na plus."
+              }
+            ]
+          },
+          {
+            id: "delivery_lucky",
+            category: "okazja",
+            emoji: "📦",
+            name: "Promocja w hurtowni",
+            role: "Nocny kurier",
+            text: "„Zostały nam ostatnie skrzynki na aucie — oddam w dobrej cenie, żeby nie wracać pełnym busem.”",
+            choices: [
+              {
+                label: "Pakiet imprezowy (2 Piwa + 1 Drink) za 24 zł",
+                fx: { money: -24, beer: 2, drink: 1 },
+                msg: "Magazyn uzupełniony po okazyjnej cenie!"
+              },
+              {
+                label: "Pakiet przekąsek (3 szt.) za 16 zł",
+                fx: { money: -16, snack: 3 },
+                msg: "Chrupki i orzeszki gotowe na głodomorów."
+              },
+              {
+                label: "Dzięki, mam komplet",
+                fx: {},
+                msg: "Kurier pomachał i pojechał dalej."
+              }
+            ]
+          },
+          {
+            id: "late_gamer",
+            category: "klient",
+            emoji: "🎮",
+            name: "Dominik",
+            role: "Programista po crunchu",
+            text: "„Właśnie wypuściłem patch o 2:00 w nocy. Daj mi cokolwiek, byle szybko, bo padam.”",
+            choices: [
+              {
+                label: "Drink energetyczny neon",
+                stock: { drink: 1 },
+                fx: { money: 36, vibe: 5, rep: 3 },
+                msg: "Dominik odżył i pochwalił Cię na Discordzie."
+              },
+              {
+                label: "Piwo na uspokojenie",
+                stock: { beer: 1 },
+                fx: { money: 22, vibe: 4 },
+                msg: "Szybki uśmiech i napiwek."
+              },
+              {
+                label: "Tylko pogadać i odesłać do domu",
+                fx: { vibe: 2, order: 2 },
+                msg: "Zasugerowałeś sen — podziękował."
+              }
+            ]
+          },
+          {
+            id: "clean_up_offer",
+            category: "okazja",
+            emoji: "🧹",
+            name: "Sąsiadka z piętra",
+            role: "Złota rączka",
+            text: "„Widzę, że był ciężki ruch. Za 18 zł ogarnę szkło i przetrę podłogę, zanim wejdzie kolejna fala.”",
+            choices: [
+              {
+                label: "Wynajmij pomoc (18 zł)",
+                fx: { money: -18, order: 18, vibe: 3 },
+                msg: "Blat błyszczy jak nowy!"
+              },
+              {
+                label: "Poradzę sobie sam później",
+                fx: { order: -3 },
+                msg: "Oszczędziłeś gotówkę, ale szklanki rosną."
+              }
+            ]
+          }
+        ];
+      }
+
+      /* -----------------------------
+         Game State
+      ----------------------------- */
+      const MAX_NIGHTS = 5;
+      const BEST_KEY = "neon_bar_html_best_v1";
+
+      function loadBest() {
+        try {
+          return parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
+        } catch {
+          return 0;
+        }
+      }
+      function saveBest(val) {
+        try {
+          if (val > loadBest()) localStorage.setItem(BEST_KEY, String(val));
+        } catch {}
+      }
+
+      let state = null;
+
+      function createInitialState() {
+        return {
+          mode: "intro", // intro | play | shop | win | lose
+          endless: false,
+          night: 1,
+          cardIndex: 0,
+          cardsPerNight: 6,
+          money: 130,
+          vibe: 60,
+          order: 65,
+          rep: 40,
+          stock: { beer: 6, drink: 4, snack: 4 },
+          threads: [],
+          upgrades: [],
+          seenUnique: [],
+          usedThisNight: [],
+          currentCard: null,
+          nightEarned: 0,
+          nightServed: 0,
+          nightRent: 25,
+          totalServed: 0,
+          loseReason: "",
+          log: []
+        };
+      }
+
+      const cards = buildCards();
+
+      /* -----------------------------
+         Helpers
+      ----------------------------- */
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function hasUpgrade(id) {
+        return state.upgrades.includes(id);
+      }
+
+      function addLog(text) {
+        state.log.unshift(`[N${state.night}] ${text}`);
+        if (state.log.length > 25) state.log.pop();
+      }
+
+      let toastTimer = null;
+      function showToast(msg, color = "var(--cyan)") {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.borderColor = color;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function canAffordChoice(choice) {
+        if (choice.stock) {
+          for (const [k, qty] of Object.entries(choice.stock)) {
+            if ((state.stock[k] || 0) < qty) {
+              return { ok: false, reason: `Brak: ${stockName(k)}` };
+            }
+          }
+        }
+        if (choice.fx && typeof choice.fx.money === "number" && choice.fx.money < 0) {
+          if (state.money + choice.fx.money < 0) {
+            return { ok: false, reason: "Za mało kasy" };
+          }
+        }
+        return { ok: true, reason: "" };
+      }
+
+      function stockName(k) {
+        return k === "beer" ? "Piwo" : k === "drink" ? "Drinki" : "Przekąski";
+      }
+
+      function computeEffectiveFx(choice) {
+        const raw = Object.assign({ money: 0, vibe: 0, order: 0, rep: 0, beer: 0, drink: 0, snack: 0 }, choice.fx || {});
+        if (choice.stock && (choice.stock.beer || choice.stock.drink) && raw.money > 0 && hasUpgrade("nalewak")) {
+          raw.money += 8;
+        }
+        if (raw.order < 0 && hasUpgrade("ochroniarz")) {
+          raw.order = Math.round(raw.order * 0.6);
+        }
+        return raw;
+      }
+
+      /* -----------------------------
+         Draw Next Card
+      ----------------------------- */
+      function drawNextCard() {
+        // Priority 1: follow-up cards for active threads (60% chance so they feel organic)
+        const threadCards = cards.filter(c =>
+          c.requiresThread &&
+          state.threads.includes(c.requiresThread) &&
+          !state.usedThisNight.includes(c.id)
+        );
+        if (threadCards.length > 0 && (Math.random() < 0.65 || state.cardIndex === state.cardsPerNight - 2)) {
+          const picked = threadCards[Math.floor(Math.random() * threadCards.length)];
+          state.usedThisNight.push(picked.id);
+          return picked;
+        }
+
+        // Priority 2: standard pool
+        let pool = cards.filter(c => {
+          if (c.requiresThread) return false;
+          if (c.uniqueOnce && state.seenUnique.includes(c.id)) return false;
+          if (state.usedThisNight.includes(c.id)) return false;
+          return true;
+        });
+
+        if (pool.length === 0) {
+          pool = cards.filter(c => !c.requiresThread && !(c.uniqueOnce && state.seenUnique.includes(c.id)));
+        }
+
+        // Weight VIP slightly higher if high rep or Neon 2.0
+        const weighted = [];
+        const vipBoost = state.rep >= 60 || hasUpgrade("neon2") ? 2 : 1;
+        for (const c of pool) {
+          const w = c.category === "vip" ? vipBoost : 1;
+          for (let i = 0; i < w; i++) weighted.push(c);
+        }
+
+        const picked = weighted[Math.floor(Math.random() * weighted.length)];
+        state.usedThisNight.push(picked.id);
+        if (picked.uniqueOnce && !state.seenUnique.includes(picked.id)) {
+          state.seenUnique.push(picked.id);
+        }
+        return picked;
+      }
+
+      /* -----------------------------
+         Game Actions
+      ----------------------------- */
+      function startGame() {
+        state = createInitialState();
+        state.mode = "play";
+        state.cardsPerNight = 6;
+        state.nightRent = 20 + state.night * 5;
+        state.currentCard = drawNextCard();
+        addLog("Otwierasz Neon Bar. Powodzenia na pierwszej zmianie!");
+        sfx.night();
+        render();
+      }
+
+      function chooseOption(idx) {
+        if (state.mode !== "play" || !state.currentCard) return;
+        const choice = state.currentCard.choices[idx];
+        if (!choice) return;
+
+        const aff = canAffordChoice(choice);
+        if (!aff.ok) {
+          sfx.warn();
+          showToast(aff.reason, "var(--red)");
+          return;
+        }
+
+        // Consume stock
+        if (choice.stock) {
+          for (const [k, qty] of Object.entries(choice.stock)) {
+            state.stock[k] = Math.max(0, state.stock[k] - qty);
+          }
+          state.nightServed += 1;
+          state.totalServed += 1;
+        }
+
+        const fx = computeEffectiveFx(choice);
+        state.money += fx.money;
+        state.vibe = clamp(state.vibe + fx.vibe, 0, 100);
+        state.order = clamp(state.order + fx.order, 0, 100);
+        state.rep = clamp(state.rep + fx.rep, 0, 100);
+        state.stock.beer = Math.max(0, state.stock.beer + fx.beer);
+        state.stock.drink = Math.max(0, state.stock.drink + fx.drink);
+        state.stock.snack = Math.max(0, state.stock.snack + fx.snack);
+
+        if (fx.money > 0) {
+          state.nightEarned += fx.money;
+          sfx.cash();
+        } else if (fx.order <= -8 || fx.vibe <= -8 || fx.money <= -25) {
+          sfx.warn();
+        } else {
+          sfx.click();
+        }
+
+        if (choice.removeThread) {
+          state.threads = state.threads.filter(t => t !== choice.removeThread);
+        }
+        if (choice.addThread && !state.threads.includes(choice.addThread)) {
+          state.threads.push(choice.addThread);
+        }
+
+        addLog(`${state.currentCard.name}: ${choice.msg || choice.label}`);
+        showToast(choice.msg || choice.label, fx.money > 0 ? "var(--green)" : "var(--cyan)");
+        clearPreview();
+
+        // Check immediate defeat
+        if (checkLose()) {
+          saveBest(state.money);
+          sfx.lose();
+          render();
+          return;
+        }
+
+        // Advance shift
+        state.cardIndex += 1;
+        if (state.cardIndex >= state.cardsPerNight) {
+          finishNight();
+        } else {
+          state.currentCard = drawNextCard();
+        }
+        saveBest(state.money);
+        render();
+      }
+
+      function checkLose() {
+        if (state.money < 0) {
+          state.mode = "lose";
+          state.loseReason = "Zabrakło gotówki na utrzymanie lokalu — bankructwo!";
+          return true;
+        }
+        if (state.vibe <= 0) {
+          state.mode = "lose";
+          state.loseReason = "Klimat spadł do zera — goście przestali przychodzić.";
+          return true;
+        }
+        if (state.order <= 0) {
+          state.mode = "lose";
+          state.loseReason = "Totalny chaos przy barze — policja zamknęła Neon Bar!";
+          return true;
+        }
+        return false;
+      }
+
+      function finishNight() {
+        state.nightRent = 20 + state.night * 5;
+        state.money -= state.nightRent;
+
+        if (hasUpgrade("audio")) state.vibe = clamp(state.vibe + 5, 0, 100);
+        if (hasUpgrade("neon2")) state.rep = clamp(state.rep + 6, 0, 100);
+        if (hasUpgrade("kredens")) {
+          state.stock.beer += 1;
+          state.stock.drink += 1;
+        }
+
+        addLog(`Koniec nocy ${state.night}. Czynsz i rachunki: -${state.nightRent} zł.`);
+        if (checkLose()) {
+          sfx.lose();
+          return;
+        }
+
+        if (!state.endless && state.night >= MAX_NIGHTS) {
+          state.mode = "win";
+          sfx.night();
+          saveBest(state.money);
+        } else {
+          state.mode = "shop";
+          sfx.night();
+        }
+      }
+
+      function buySupply(type) {
+        sfx.click();
+        if (type === "beer" && state.money >= 12) {
+          state.money -= 12;
+          state.stock.beer += 2;
+          showToast("Kupiono +2 Piwa (-12 zł)", "var(--amber)");
+        } else if (type === "drink" && state.money >= 18) {
+          state.money -= 18;
+          state.stock.drink += 2;
+          showToast("Kupiono +2 Drinki (-18 zł)", "var(--amber)");
+        } else if (type === "snack" && state.money >= 12) {
+          state.money -= 12;
+          state.stock.snack += 2;
+          showToast("Kupiono +2 Przekąski (-12 zł)", "var(--amber)");
+        } else if (type === "clean" && state.money >= 20) {
+          state.money -= 20;
+          state.order = clamp(state.order + 20, 0, 100);
+          showToast("Posprzątano lokal: +20 Porządku (-20 zł)", "var(--green)");
+        } else {
+          sfx.warn();
+          showToast("Za mało gotówki!", "var(--red)");
+        }
+        render();
+      }
+
+      function buyUpgrade(id) {
+        const upg = UPGRADES.find(u => u.id === id);
+        if (!upg || hasUpgrade(id)) return;
+        if (state.money < upg.cost) {
+          sfx.warn();
+          showToast("Za mało kasy na to ulepszenie!", "var(--red)");
+          return;
+        }
+        state.money -= upg.cost;
+        state.upgrades.push(id);
+        addLog(`Ulepszenie baru: ${upg.name}!`);
+        showToast(`Kupiono: ${upg.name}!`, "var(--green)");
+        sfx.cash();
+        render();
+      }
+
+      function startNextNight() {
+        state.night += 1;
+        state.cardIndex = 0;
+        state.cardsPerNight = Math.min(8, 5 + Math.ceil(state.night / 2));
+        state.nightEarned = 0;
+        state.nightServed = 0;
+        state.usedThisNight = [];
+        state.mode = "play";
+        state.currentCard = drawNextCard();
+        addLog(`Start Nocy ${state.night}!`);
+        sfx.night();
+        render();
+      }
+
+      function continueEndless() {
+        state.endless = true;
+        startNextNight();
+      }
+
+      /* -----------------------------
+         Hover Preview Deltas
+      ----------------------------- */
+      function previewChoice(idx) {
+        if (!state || state.mode !== "play" || !state.currentCard) return;
+        const c = state.currentCard.choices[idx];
+        if (!c) return;
+        const fx = computeEffectiveFx(c);
+        setPreview("prevMoney", fx.money, " zł");
+        setPreview("prevVibe", fx.vibe, "");
+        setPreview("prevOrder", fx.order, "");
+        setPreview("prevRep", fx.rep, "");
+      }
+
+      function setPreview(id, val, suffix) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!val) {
+          el.className = "preview-delta";
+          el.textContent = "";
+          return;
+        }
+        el.textContent = `${val > 0 ? "+" : ""}${val}${suffix}`;
+        el.className = `preview-delta show ${val > 0 ? "pos" : "neg"}`;
+      }
+
+      function clearPreview() {
+        ["prevMoney", "prevVibe", "prevOrder", "prevRep"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.className = "preview-delta"; el.textContent = ""; }
+        });
+      }
+
+      /* -----------------------------
+         Render UI
+      ----------------------------- */
+      function render() {
+        const best = Math.max(loadBest(), state ? state.money : 0);
+        document.getElementById("pillBest").textContent = `🏆 Rekord: ${best} zł`;
+
+        const nightLabel = state.endless
+          ? `🌙 Noc ${state.night} (∞)`
+          : `🌙 Noc ${state.night} / ${MAX_NIGHTS}`;
+        document.getElementById("pillNight").textContent = nightLabel;
+        document.getElementById("pillCard").textContent =
+          state.mode === "play"
+            ? `🃏 Karta ${Math.min(state.cardIndex + 1, state.cardsPerNight)} / ${state.cardsPerNight}`
+            : `🃏 Zmiana: ${state.cardsPerNight} kart`;
+
+        // Metrics
+        document.getElementById("valMoney").textContent = `${state.money} zł`;
+        document.getElementById("valVibe").textContent = state.vibe;
+        document.getElementById("valOrder").textContent = state.order;
+        document.getElementById("valRep").textContent = state.rep;
+
+        document.getElementById("barMoney").style.width = `${clamp((state.money / 300) * 100, 0, 100)}%`;
+        document.getElementById("barVibe").style.width = `${state.vibe}%`;
+        document.getElementById("barOrder").style.width = `${state.order}%`;
+        document.getElementById("barRep").style.width = `${state.rep}%`;
+
+        document.getElementById("statMoneyCard").classList.toggle("danger", state.money < 25);
+        document.getElementById("statVibeCard").classList.toggle("danger", state.vibe <= 20);
+        document.getElementById("statOrderCard").classList.toggle("danger", state.order <= 20);
+
+        const pct = state.mode === "play" ? (state.cardIndex / state.cardsPerNight) * 100 : (state.mode === "shop" ? 100 : 0);
+        document.getElementById("shiftProgress").style.width = `${pct}%`;
+
+        // Inventory
+        document.getElementById("stkBeer").textContent = state.stock.beer;
+        document.getElementById("stkDrink").textContent = state.stock.drink;
+        document.getElementById("stkSnack").textContent = state.stock.snack;
+        document.getElementById("stkBeerBox").classList.toggle("empty", state.stock.beer === 0);
+        document.getElementById("stkDrinkBox").classList.toggle("empty", state.stock.drink === 0);
+        document.getElementById("stkSnackBox").classList.toggle("empty", state.stock.snack === 0);
+        const low = state.stock.beer === 0 || state.stock.drink === 0 || state.stock.snack === 0;
+        document.getElementById("stockWarn").textContent = low ? "Braki!" : "";
+
+        // Threads
+        const tList = document.getElementById("threadsList");
+        document.getElementById("threadCount").textContent = state.threads.length;
+        if (state.threads.length === 0) {
+          tList.innerHTML = `<div class="muted-empty">Brak otwartych wątków. Twoje decyzje uruchomią dalsze zdarzenia.</div>`;
+        } else {
+          tList.innerHTML = state.threads.map(id => {
+            const meta = THREAD_META[id] || { label: id, tone: "neutral" };
+            const cls = meta.tone === "bad" ? "tag-item bad" : "tag-item";
+            return `<div class="${cls}"><span>${meta.tone === "bad" ? "⚠️" : "🧵"}</span><span>${meta.label}</span></div>`;
+          }).join("");
+        }
+
+        // Upgrades
+        const uList = document.getElementById("upgradesList");
+        document.getElementById("upgradeCount").textContent = `${state.upgrades.length}/${UPGRADES.length}`;
+        if (state.upgrades.length === 0) {
+          uList.innerHTML = `<div class="muted-empty">Kup ulepszenia w hurtowni po zakończeniu nocy.</div>`;
+        } else {
+          uList.innerHTML = state.upgrades.map(id => {
+            const u = UPGRADES.find(x => x.id === id);
+            return `<div class="tag-item upgrade"><span>${u.emoji}</span><span><strong>${u.name}</strong></span></div>`;
+          }).join("");
+        }
+
+        // Log
+        const lList = document.getElementById("logList");
+        if (state.log.length === 0) {
+          lList.innerHTML = `<div class="muted-empty">Gotowy na otwarcie Neon Baru.</div>`;
+        } else {
+          lList.innerHTML = state.log.slice(0, 12).map(x => `<div class="log-item">${x}</div>`).join("");
+        }
+
+        // Stage Content
+        const stage = document.getElementById("stageContent");
+        if (state.mode === "intro") {
+          stage.innerHTML = renderIntro();
+          document.getElementById("btnStart").onclick = startGame;
+        } else if (state.mode === "play") {
+          stage.innerHTML = renderCard(state.currentCard);
+          stage.querySelectorAll(".choice-btn").forEach(btn => {
+            const i = Number(btn.dataset.idx);
+            btn.addEventListener("mouseenter", () => previewChoice(i));
+            btn.addEventListener("mouseleave", clearPreview);
+            btn.addEventListener("click", () => chooseOption(i));
+          });
+        } else if (state.mode === "shop") {
+          stage.innerHTML = renderShop();
+          stage.querySelectorAll("[data-supply]").forEach(btn => {
+            btn.addEventListener("click", () => buySupply(btn.dataset.supply));
+          });
+          stage.querySelectorAll("[data-upgrade]").forEach(btn => {
+            btn.addEventListener("click", () => buyUpgrade(btn.dataset.upgrade));
+          });
+          document.getElementById("btnNextNight").onclick = startNextNight;
+        } else if (state.mode === "win") {
+          stage.innerHTML = renderWin();
+          document.getElementById("btnEndless").onclick = continueEndless;
+          document.getElementById("btnPlayAgain").onclick = startGame;
+        } else if (state.mode === "lose") {
+          stage.innerHTML = renderLose();
+          document.getElementById("btnRetry").onclick = startGame;
+        }
+      }
+
+      function renderIntro() {
+        return `
+          <div class="hero">
+            <div style="font-size:3rem;">🌃🍸</div>
+            <div class="hero-neon">Neon Bar</div>
+            <p>
+              Witaj na nocnej zmianie! Obsługuj klientów z magazynu, reaguj na bójki,
+              śledź wątki konsekwencji i rozwijaj lokal przez <strong>5 intensywnych nocy</strong>.
+            </p>
+            <div class="rules-chips">
+              <span class="pill cyan">💰 Nie zbankrutuj (&lt; 0 zł)</span>
+              <span class="pill pink">🎵 Pilnuj klimatu (&gt; 0)</span>
+              <span class="pill amber">🛡️ Pilnuj porządku (&gt; 0)</span>
+              <span class="pill" style="border-color:rgba(167,139,250,0.45);color:#ddd6fe;">🧵 Wybory mają konsekwencje</span>
+            </div>
+            <div style="margin-top:8px;">
+              <button class="primary-btn" id="btnStart">Otwórz bar →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function categoryLabel(cat) {
+        switch (cat) {
+          case "klient": return "Klient";
+          case "vip": return "VIP";
+          case "incydent": return "Incydent";
+          case "watek": return "Wątek konsekwencji";
+          case "okazja": return "Okazja";
+          default: return cat;
+        }
+      }
+
+      function renderCard(card) {
+        const choicesHtml = card.choices.map((c, idx) => {
+          const aff = canAffordChoice(c);
+          const fx = computeEffectiveFx(c);
+          const tags = [];
+          if (c.stock) {
+            for (const [k, q] of Object.entries(c.stock)) {
+              const icon = k === "beer" ? "🍺" : k === "drink" ? "🍸" : "🥨";
+              tags.push(`<span class="fx cost">-${q} ${icon} ${stockName(k)}</span>`);
+            }
+          }
+          if (fx.money) tags.push(`<span class="fx ${fx.money > 0 ? "pos" : "neg"}">${fx.money > 0 ? "+" : ""}${fx.money} zł</span>`);
+          if (fx.beer) tags.push(`<span class="fx pos">+${fx.beer} 🍺</span>`);
+          if (fx.drink) tags.push(`<span class="fx pos">+${fx.drink} 🍸</span>`);
+          if (fx.snack) tags.push(`<span class="fx pos">+${fx.snack} 🥨</span>`);
+          if (fx.vibe) tags.push(`<span class="fx ${fx.vibe > 0 ? "pos" : "neg"}">${fx.vibe > 0 ? "+" : ""}${fx.vibe} Klimat</span>`);
+          if (fx.order) tags.push(`<span class="fx ${fx.order > 0 ? "pos" : "neg"}">${fx.order > 0 ? "+" : ""}${fx.order} Porządek</span>`);
+          if (fx.rep) tags.push(`<span class="fx ${fx.rep > 0 ? "pos" : "neg"}">${fx.rep > 0 ? "+" : ""}${fx.rep} Rep.</span>`);
+          if (c.addThread) tags.push(`<span class="fx thread">🧵 Nowy wątek</span>`);
+          if (c.removeThread) tags.push(`<span class="fx thread">✓ Zamyka wątek</span>`);
+          if (!aff.ok) tags.push(`<span class="fx neg">⛔ ${aff.reason}</span>`);
+
+          return `
+            <button class="choice-btn" data-idx="${idx}" ${aff.ok ? "" : "disabled"}>
+              <div class="choice-head">
+                <span><span class="choice-key">${idx + 1}</span>${c.label}</span>
+              </div>
+              <div class="choice-effects">${tags.join("")}</div>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <article class="game-card">
+            <div class="card-top">
+              <span class="badge ${card.category}">${categoryLabel(card.category)}</span>
+              <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">Karta ${state.cardIndex + 1} z ${state.cardsPerNight}</span>
+            </div>
+            <div class="card-body">
+              <div class="portrait">${card.emoji}</div>
+              <div class="card-title-group">
+                <h2>${card.name}</h2>
+                <div class="card-role">${card.role}</div>
+                <p class="card-text">${card.text}</p>
+              </div>
+            </div>
+            <div class="choices">${choicesHtml}</div>
+          </article>
+          <div class="hint-keys">Podpowiedź: najedź na opcję, aby podejrzeć zmianę statystyk. Możesz użyć klawiszy 1–${card.choices.length}.</div>
+        `;
+      }
+
+      function renderShop() {
+        const upgHtml = UPGRADES.map(u => {
+          const owned = hasUpgrade(u.id);
+          return `
+            <div class="shop-item">
+              <div>
+                <h4><span>${u.emoji}</span> ${u.name}</h4>
+                <p>${u.desc}</p>
+              </div>
+              <button class="buy-btn" data-upgrade="${u.id}" ${owned || state.money < u.cost ? "disabled" : ""}>
+                ${owned ? "✓ Posiadane" : `Kup za ${u.cost} zł`}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="shop-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h2 style="font-size:1.25rem;">🌙 Podsumowanie Nocy ${state.night}</h2>
+                <div style="font-size:0.82rem;color:var(--muted);">Uzupełnij magazyn i rozbuduj lokal przed kolejną zmianą.</div>
+              </div>
+              <span class="pill cyan">💰 Masz: ${state.money} zł</span>
+            </div>
+
+            <div class="shop-summary">
+              <div><div class="k">Utarg</div><div class="v" style="color:var(--green)">+${state.nightEarned} zł</div></div>
+              <div><div class="k">Obsłużono</div><div class="v">${state.nightServed}</div></div>
+              <div><div class="k">Czynsz</div><div class="v" style="color:var(--red)">-${state.nightRent} zł</div></div>
+              <div><div class="k">Wątki</div><div class="v">${state.threads.length}</div></div>
+            </div>
+
+            <div class="panel-title" style="margin:2px 0 0;"><span>📦 Hurtownia nocna</span></div>
+            <div class="shop-grid">
+              <div class="shop-item">
+                <div><h4>🍺 +2 Piwa</h4><p>Podstawa baru — stały popyt co noc.</p></div>
+                <button class="buy-btn" data-supply="beer" ${state.money < 12 ? "disabled" : ""}>Kup za 12 zł</button>
+              </div>
+              <div class="shop-item">
+                <div><h4>🍸 +2 Drinki</h4><p>Wysoka marża i bonus dla VIP-ów.</p></div>
+                <button class="buy-btn" data-supply="drink" ${state.money < 18 ? "disabled" : ""}>Kup za 18 zł</button>
+              </div>
+              <div class="shop-item">
+                <div><h4>🥨 +2 Przekąski</h4><p>Łatwe napiwki i ratunek przy bójkach.</p></div>
+                <button class="buy-btn" data-supply="snack" ${state.money < 12 ? "disabled" : ""}>Kup za 12 zł</button>
+              </div>
+              <div class="shop-item">
+                <div><h4>🧹 Ekipa sprzątająca</h4><p>Natychmiast +20 do Porządku w lokalu.</p></div>
+                <button class="buy-btn" data-supply="clean" ${state.money < 20 ? "disabled" : ""}>Kup za 20 zł</button>
+              </div>
+            </div>
+
+            <div class="panel-title" style="margin:4px 0 0;"><span>⚡ Rozwój lokalu (stałe ulepszenia)</span></div>
+            <div class="shop-grid">${upgHtml}</div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+              <button class="primary-btn" id="btnNextNight">Rozpocznij Noc ${state.night + 1} →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function getGrade() {
+        const score = state.money + state.rep * 2 + state.upgrades.length * 40;
+        if (score >= 460) return "S";
+        if (score >= 340) return "A";
+        if (score >= 240) return "B";
+        return "C";
+      }
+
+      function renderWin() {
+        const grade = getGrade();
+        return `
+          <div class="hero">
+            <div style="font-size:3rem;">🏆✨</div>
+            <div class="hero-neon">Przetrwałeś 5 nocy!</div>
+            <p>
+              Twój lokal stał się legendą dzielnicy. Ocena końcowa: <strong style="color:var(--amber);font-size:1.3rem;">${grade}</strong>
+            </p>
+            <div class="shop-summary" style="width:100%;max-width:520px;">
+              <div><div class="k">Kasa</div><div class="v" style="color:var(--green)">${state.money} zł</div></div>
+              <div><div class="k">Reputacja</div><div class="v">${state.rep}</div></div>
+              <div><div class="k">Obsłużono</div><div class="v">${state.totalServed}</div></div>
+              <div><div class="k">Ulepszenia</div><div class="v">${state.upgrades.length}/${UPGRADES.length}</div></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+              <button class="primary-btn" id="btnEndless">Graj dalej (tryb ∞)</button>
+              <button class="secondary-btn" id="btnPlayAgain">Zagraj od nowa</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLose() {
+        return `
+          <div class="hero">
+            <div style="font-size:3rem;">🚨💀</div>
+            <div class="hero-neon" style="background:linear-gradient(90deg,#fb7185,#fbbf24);-webkit-background-clip:text;background-clip:text;">Bar zamknięty</div>
+            <p>${state.loseReason}</p>
+            <div class="shop-summary" style="width:100%;max-width:520px;">
+              <div><div class="k">Noc</div><div class="v">${state.night}</div></div>
+              <div><div class="k">Kasa</div><div class="v">${state.money} zł</div></div>
+              <div><div class="k">Obsłużono</div><div class="v">${state.totalServed}</div></div>
+              <div><div class="k">Reputacja</div><div class="v">${state.rep}</div></div>
+            </div>
+            <div style="margin-top:6px;">
+              <button class="primary-btn" id="btnRetry">Spróbuj jeszcze raz →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -----------------------------
+         Wire global controls & keyboard
+      ----------------------------- */
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 Dźwięk" : "🔇 Wycisz.";
+        if (soundOn) sfx.click();
+      });
+
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        sfx.click();
+        startGame();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (state && state.mode === "play" && ["1", "2", "3"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (state.currentCard && state.currentCard.choices[idx]) {
+            chooseOption(idx);
+          }
+        }
+      });
+
+      // Init
+      state = createInitialState();
+      render();
+    })();
+  </script>
+</body>
+</html>
