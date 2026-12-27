@@ -1314,7 +1314,7 @@
       const NIGHT_SCHEDULE = [
         { name: "Poniedziałek", short: "Pon", cards: 8,  rent: 45, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: null },
         { name: "Wtorek",       short: "Wt",  cards: 9,  rent: 55, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "retro", icon: "🕹️", label: "Noc Retro", desc: "+4 Klimatu na start zmiany i luźna atmosfera.", cls: "retro" } },
-        { name: "Środa",        short: "Śr",  cards: 10, rent: 65, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "karaoke", icon: "🎤", label: "Noc Karaoke", desc: "+2 Klimatu za obsługę + dużo większy popyt na drinki i shoty!", cls: "karaoke" } },
+        { name: "Środa",        short: "Śr",  cards: 10, rent: 65, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "karaoke", icon: "🎤", label: "Noc Karaoke", desc: "+1 Klimatu za obsługę + dużo większy popyt na drinki i shoty!", cls: "karaoke" } },
         { name: "Czwartek",     short: "Czw", cards: 11, rent: 75, weekend: false, incidentWeight: 2, wear: 0, bouncerCost: 45, event: { id: "match", icon: "⚽", label: "Mecz w TV", desc: "Tłum na piwo (+więcej kart z piwem), ale większe ryzyko bójki!", cls: "match" } },
         { name: "Piątek",       short: "Pt",  cards: 13, rent: 90, weekend: true,  incidentWeight: 3, wear: 5, bouncerCost: 60, event: { id: "weekend", icon: "🔥", label: "Gorączka Piątku", desc: "Droższa hurtownia, zegar 10s na incydentach i tłum!", cls: "weekend" } },
         { name: "Sobota",       short: "Sob", cards: 14, rent: 105, weekend: true,  incidentWeight: 4, wear: 8, bouncerCost: 60, event: { id: "weekend", icon: "💥", label: "Szczyt Weekendu", desc: "Najwięcej gości, najwyższy czynsz i ryzyko awarii!", cls: "weekend" } },
@@ -2442,6 +2442,7 @@
           /* --- Postacie tematyczne: Środowe Karaoke + Ekipa --- */
           {
             id: "karaoke_darek",
+            karaokeOnly: true,
             category: "klient",
             emoji: "🎤",
             name: "Darek „Fałszywka”",
@@ -2469,6 +2470,7 @@
           },
           {
             id: "karaoke_office",
+            karaokeOnly: true,
             category: "klient",
             emoji: "🎶",
             name: "Ekipa z biura (Karaoke)",
@@ -2496,6 +2498,7 @@
           },
           {
             id: "karaoke_diva",
+            karaokeOnly: true,
             category: "vip",
             emoji: "👑",
             name: "Justyna „Diva”",
@@ -2631,7 +2634,7 @@
               },
               {
                 label: "Omiń i puść spokojniejszą nutę",
-                fx: { vibe: -8, rep: -3 },
+                fx: { vibe: -15, rep: -5 },
                 msg: "Część sali jęknęła z zawodu — pociąg nie odjechał."
               }
             ]
@@ -2903,12 +2906,12 @@
         if (raw.vibe > 0) {
           const specialCardIds = ["dj_intro", "dj_payoff", "musician", "karaoke_darek", "karaoke_office", "karaoke_diva", "train_shots", "critic_review", "cat_stray"];
           const isSpecial = state.currentCard && specialCardIds.includes(state.currentCard.id);
-          raw.vibe = isSpecial ? raw.vibe : Math.min(2, Math.max(1, Math.round(raw.vibe * 0.3)));
+          raw.vibe = isSpecial ? (state.currentCard.id === "train_shots" ? raw.vibe : Math.max(2, Math.round(raw.vibe * 0.65))) : 1;
         }
         if (raw.rep > 0) {
-          raw.rep = Math.max(1, Math.round(raw.rep * 0.5));
+          raw.rep = Math.max(1, Math.round(raw.rep * 0.35));
         } else if (raw.rep < 0) {
-          raw.rep = Math.round(raw.rep * 1.2);
+          raw.rep = Math.round(raw.rep * 1.25);
         }
         return raw;
       }
@@ -2947,6 +2950,7 @@
           if (c.id === "vip_promoter" && state.threads.includes("vip_polecenie")) return false;
           if (c.weekdayOnly && cfg.weekend) return false;
           if (c.weekendOnly && !cfg.weekend) return false;
+          if (c.karaokeOnly && (!cfg.event || cfg.event.id !== "karaoke")) return false;
           if (c.category === "incydent" && incidentsSoFar >= maxIncidents) return false;
           if (c.id === "neon_flicker" && (state.night - state.lastNeonNight < 2 || state.neonStage !== 0)) return false;
           if (c.id === "neon_dead" && (state.night - state.lastNeonNight < 2 || state.neonStage === 0)) return false;
@@ -3050,7 +3054,7 @@
 
         const fx = computeEffectiveFx(choice);
         const curCfg = getNightConfig(state.night);
-        const karaokeBonus = curCfg.event && curCfg.event.id === "karaoke" && choice.stock ? 2 : 0;
+        const karaokeBonus = curCfg.event && curCfg.event.id === "karaoke" && choice.stock ? 1 : 0;
         state.money += fx.money;
         state.vibe = clamp(state.vibe + fx.vibe + karaokeBonus, 0, 100);
         state.order = clamp(state.order + fx.order, 0, 100);
@@ -3173,7 +3177,8 @@
         }
         state.bouncerActive = false;
 
-        state.vibe = clamp(state.vibe - 4, 0, 100);
+        state.vibe = clamp(state.vibe - 6, 0, 100);
+        state.rep = clamp(state.rep - 3, 0, 100);
         if (hasUpgrade("audio")) state.vibe = clamp(state.vibe + 5, 0, 100);
         if (hasUpgrade("monitoring")) state.order = clamp(state.order + 5, 0, 100);
         if (hasUpgrade("neon2")) state.rep = clamp(state.rep + 3, 0, 100);
