@@ -2550,6 +2550,58 @@
         return `<span class="avatar-emoji">${card.emoji}</span>`;
       }
 
+      function canAffordChoice(choice) {
+        if (choice.stock) {
+          for (const [k, qty] of Object.entries(choice.stock)) {
+            if ((state.stock[k] || 0) < qty) {
+              return { ok: false, reason: `Brak: ${stockName(k)}` };
+            }
+          }
+        }
+        if (choice.fx && typeof choice.fx.money === "number" && choice.fx.money < 0) {
+          if (state.money + choice.fx.money < 0) {
+            return { ok: false, reason: "Za mało kasy" };
+          }
+        }
+        return { ok: true, reason: "" };
+      }
+
+      function stockName(k) {
+        if (k === "beer") return "Piwo";
+        if (k === "drink") return "Drinki";
+        if (k === "snack") return "Przekąski";
+        if (k === "shot") return "Shoty";
+        if (k === "lux") return "Lux Alk.";
+        if (k === "cigs") return "Papierosy";
+        return k;
+      }
+
+      function stockIcon(k) {
+        if (k === "beer") return "🍺";
+        if (k === "drink") return "🍸";
+        if (k === "snack") return "🥨";
+        if (k === "shot") return "🥃";
+        if (k === "lux") return "🍾";
+        if (k === "cigs") return "🚬";
+        return "📦";
+      }
+
+      function computeEffectiveFx(choice) {
+        const raw = Object.assign({ money: 0, vibe: 0, order: 0, rep: 0, beer: 0, drink: 0, snack: 0, shot: 0, lux: 0, cigs: 0 }, choice.fx || {});
+        if (choice.stock && (choice.stock.beer || choice.stock.drink) && raw.money > 0 && hasUpgrade("nalewak")) {
+          raw.money += 8;
+        }
+        if (raw.order < 0 && state.bouncerActive) {
+          raw.order = Math.round(raw.order * 0.6);
+        }
+        if (raw.rep > 0) {
+          raw.rep = Math.max(1, Math.round(raw.rep * 0.5));
+        } else if (raw.rep < 0) {
+          raw.rep = Math.round(raw.rep * 1.2);
+        }
+        return raw;
+      }
+
       /* -----------------------------
          Draw Next Card
       ----------------------------- */
