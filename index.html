@@ -859,7 +859,6 @@
         <div class="brand-icon">🍸</div>
         <div>
           <h1>Neon Bar — Nocna Zmiana</h1>
-          <small>Edycja HTML • Karciany symulator baru</small>
         </div>
       </div>
       <div class="top-right">
@@ -2391,10 +2390,29 @@
         return cfg.weekend ? 5 : 10;
       }
 
+      function getEffectiveChoices(card) {
+        if (!card) return [];
+        const base = card.choices.slice();
+        const hasAffordable = base.some(c => canAffordChoice(c).ok);
+        if (!hasAffordable) {
+          const fallback = {
+            label: "Przeproś — brak towaru w magazynie",
+            fx: { vibe: -4, rep: -10, order: -2 },
+            msg: "Zabrakło towaru — goście wyszli mocno rozczarowani.",
+            isFallback: true
+          };
+          const threadToClose = base.find(c => c.removeThread)?.removeThread;
+          if (threadToClose) fallback.removeThread = threadToClose;
+          base.push(fallback);
+        }
+        return base;
+      }
+
       function getTimeoutChoiceIndex(card) {
-        let worstIdx = card.choices.length - 1;
+        const list = getEffectiveChoices(card);
+        let worstIdx = list.length - 1;
         let worstScore = Infinity;
-        card.choices.forEach((c, idx) => {
+        list.forEach((c, idx) => {
           const aff = canAffordChoice(c);
           if (!aff.ok) return;
           const fx = computeEffectiveFx(c);
@@ -2460,63 +2478,20 @@
       }
 
       /* -----------------------------
-         Stylized Neon SVG Avatars
+         Clean Glass-Neon Portrait Badges
       ----------------------------- */
       function renderAvatar(card) {
-        const svgMap = {
-          cat_stray: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M22 34 L16 14 L34 25 C38 24 42 24 46 25 L64 14 L58 34 C63 40 64 52 57 60 C50 67 30 67 23 60 C16 52 17 40 22 34Z" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,0.16)"/>
-            <circle cx="31" cy="43" r="4.2" fill="#fde047"/>
-            <circle cx="49" cy="43" r="4.2" fill="#fde047"/>
-            <path d="M37 51 L40 54 L43 51" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M12 46 L25 48 M12 52 L25 51 M68 46 L55 48 M68 52 L55 51" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round"/>
-          </svg>`,
-          cat_moment: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M22 34 L16 14 L34 25 C38 24 42 24 46 25 L64 14 L58 34 C63 40 64 52 57 60 C50 67 30 67 23 60 C16 52 17 40 22 34Z" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,0.2)"/>
-            <path d="M27 43 Q31 38 35 43 M45 43 Q49 38 53 43" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-            <path d="M36 52 Q40 57 44 52" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M13 18 L18 22 M67 16 L62 21 M40 8 L40 15" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>`,
-          dj_intro: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M18 44 C18 26 28 16 40 16 C52 16 62 26 62 44" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
-            <rect x="12" y="40" width="12" height="22" rx="6" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,0.22)"/>
-            <rect x="56" y="40" width="12" height="22" rx="6" stroke="#f43f8e" stroke-width="3" fill="rgba(244,63,142,0.22)"/>
-            <path d="M30 56 V42 M37 56 V34 M44 56 V40 M51 56 V30" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-          </svg>`,
-          dj_payoff: `<svg viewBox="0 0 80 80" fill="none">
-            <circle cx="40" cy="40" r="24" stroke="#f43f8e" stroke-width="3" fill="rgba(244,63,142,0.16)"/>
-            <circle cx="40" cy="40" r="8" stroke="#22d3ee" stroke-width="3"/>
-            <path d="M16 20 L24 28 M64 20 L56 28 M40 10 V16 M10 40 H16 M64 40 H70" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>`,
-          borsuk_intro: `<svg viewBox="0 0 80 80" fill="none">
-            <circle cx="40" cy="40" r="24" stroke="#f43f8e" stroke-width="2.5" fill="rgba(244,63,142,0.12)"/>
-            <path d="M18 36 H36 V44 C36 48 22 48 18 44 Z M44 36 H62 V44 C58 48 44 48 44 44 Z" fill="#0f172a" stroke="#67e8f9" stroke-width="2.5"/>
-            <path d="M36 39 H44" stroke="#67e8f9" stroke-width="2.5"/>
-            <path d="M31 55 Q42 52 50 56" stroke="#fda4af" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>`,
-          brawl: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M40 12 L48 28 L66 26 L53 40 L63 56 L45 50 L36 67 L31 49 L13 48 L27 36 L20 19 L36 27 Z" stroke="#fb7185" stroke-width="3" fill="rgba(244,63,142,0.22)"/>
-            <path d="M32 37 L48 45 M48 34 L34 49" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-          </svg>`,
-          power_outage: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M46 10 L20 44 H38 L32 70 L60 34 H42 Z" stroke="#fde047" stroke-width="3" fill="rgba(251,191,36,0.24)" stroke-linejoin="round"/>
-          </svg>`,
-          flooded_wc: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M40 12 C40 12 20 35 20 49 C20 60 29 68 40 68 C51 68 60 60 60 49 C60 35 40 12 40 12 Z" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,0.2)"/>
-            <path d="M29 52 Q34 46 40 52 T51 52" stroke="#a5f3fc" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>`,
-          noise_complaint: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M22 50 V38 C22 28 30 20 40 20 C50 20 58 28 58 38 V50 Z" stroke="#fb7185" stroke-width="3" fill="rgba(244,63,142,0.24)"/>
-            <rect x="16" y="50" width="48" height="10" rx="5" fill="#22d3ee" opacity="0.85"/>
-            <path d="M40 8 V14 M15 20 L20 25 M65 20 L60 25" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
-          </svg>`,
-          fridge_fault: `<svg viewBox="0 0 80 80" fill="none">
-            <path d="M40 12 V68 M16 26 L64 54 M64 26 L16 54" stroke="#67e8f9" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="40" cy="40" r="8" stroke="#f43f8e" stroke-width="2.8" fill="rgba(15,20,42,0.9)"/>
-          </svg>`
-        };
-        if (svgMap[card.id]) return svgMap[card.id];
-        return `<span class="avatar-emoji">${card.emoji}</span>`;
+        const badgeIcon = {
+          klient: "🍸",
+          vip: "⭐",
+          incydent: "⚡",
+          watek: "🧵",
+          okazja: "✨"
+        }[card.category] || "";
+        return `
+          <span class="avatar-emoji">${card.emoji}</span>
+          ${badgeIcon ? `<span style="position:absolute;bottom:6px;right:7px;font-size:14px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.8));z-index:2;">${badgeIcon}</span>` : ""}
+        `;
       }
 
       function canAffordChoice(choice) {
@@ -2591,11 +2566,19 @@
           return picked;
         }
 
+        // Count incidents already drawn this night so Nights 1–2 aren't flooded
+        const incidentsSoFar = state.usedThisNight.filter(id => {
+          const found = cards.find(x => x.id === id);
+          return found && found.category === "incydent";
+        }).length;
+        const maxIncidents = state.night <= 2 ? 2 : (cfg.weekend ? 99 : 3);
+
         // Priority 2: standard pool (don't repeat vip_promoter if thread already active)
         let pool = cards.filter(c => {
           if (c.requiresThread) return false;
           if (c.uniqueOnce && state.seenUnique.includes(c.id)) return false;
           if (c.id === "vip_promoter" && state.threads.includes("vip_polecenie")) return false;
+          if (c.category === "incydent" && incidentsSoFar >= maxIncidents) return false;
           if (state.usedThisNight.includes(c.id)) return false;
           return true;
         });
@@ -2608,16 +2591,18 @@
           );
         }
 
-        // Weight incidents higher on Thu–Sun weekend rush, VIP higher with high rep / Neon 2.0, night event tweaks
+        // Weight customers heavily early week; incidents ramp up Thu–Sun
         const weighted = [];
         const vipBoost = state.rep >= 65 || hasUpgrade("neon2") ? 2 : 1;
+        const clientBoost = state.night <= 2 ? 4 : (cfg.weekend ? 2 : 3);
         const evId = cfg.event ? cfg.event.id : "";
         for (const c of pool) {
           let w = 1;
-          if (c.category === "vip") w = vipBoost;
-          else if (c.category === "incydent") w = cfg.incidentWeight;
+          if (c.category === "klient") w = clientBoost;
+          else if (c.category === "vip") w = vipBoost + (state.night <= 2 ? 1 : 0);
+          else if (c.category === "incydent") w = state.night <= 2 ? 1 : cfg.incidentWeight;
           if (evId === "match") {
-            if (c.id === "brawl") w += 3;
+            if (c.id === "brawl") w += 2;
             if (c.id === "student_beer" || c.id === "couple_date" || c.id === "musician") w += 2;
           } else if (evId === "karaoke") {
             if (c.category === "okazja" || c.category === "klient") w += 1;
@@ -2653,7 +2638,8 @@
 
       function chooseOption(idx, fromTimeout = false) {
         if (state.mode !== "play" || !state.currentCard) return;
-        const choice = state.currentCard.choices[idx];
+        const choices = getEffectiveChoices(state.currentCard);
+        const choice = choices[idx];
         if (!choice) return;
 
         const aff = canAffordChoice(choice);
@@ -2890,7 +2876,7 @@
       ----------------------------- */
       function previewChoice(idx) {
         if (!state || state.mode !== "play" || !state.currentCard) return;
-        const c = state.currentCard.choices[idx];
+        const c = getEffectiveChoices(state.currentCard)[idx];
         if (!c) return;
         const fx = computeEffectiveFx(c);
         setPreview("prevMoney", fx.money, " zł");
@@ -3093,7 +3079,8 @@
       }
 
       function renderCard(card) {
-        const choicesHtml = card.choices.map((c, idx) => {
+        const effChoices = getEffectiveChoices(card);
+        const choicesHtml = effChoices.map((c, idx) => {
           const aff = canAffordChoice(c);
           const fx = computeEffectiveFx(c);
           const tags = [];
@@ -3162,7 +3149,7 @@
             </div>
             <div class="choices">${choicesHtml}</div>
           </article>
-          <div class="hint-keys">Podpowiedź: najedź na opcję, aby podejrzeć zmianę statystyk. ${card.choices.length === 1 ? "Możesz użyć klawisza 1." : `Możesz użyć klawiszy 1–${card.choices.length}.`}</div>
+          <div class="hint-keys">Podpowiedź: najedź na opcję, aby podejrzeć zmianę statystyk. ${effChoices.length === 1 ? "Możesz użyć klawisza 1." : `Możesz użyć klawiszy 1–${effChoices.length}.`}</div>
         `;
       }
 
@@ -3324,9 +3311,10 @@
       });
 
       document.addEventListener("keydown", (e) => {
-        if (state && state.mode === "play" && ["1", "2", "3"].includes(e.key)) {
+        if (state && state.mode === "play" && ["1", "2", "3", "4"].includes(e.key)) {
           const idx = Number(e.key) - 1;
-          if (state.currentCard && state.currentCard.choices[idx]) {
+          const list = getEffectiveChoices(state.currentCard);
+          if (state.currentCard && list[idx]) {
             chooseOption(idx);
           }
         }
