@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Neon Bar — Nocna Zmiana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #070914;
@@ -310,9 +310,7 @@
       color: var(--muted);
       font-weight: 700;
       text-transform: uppercase;
-      font-family: "Orbitron", "Segoe UI", system-ui, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.05em;
     }
 
     .stat-val {
@@ -666,8 +664,8 @@
     }
 
     .stock-emoji { font-size: 1.25rem; }
-    .stock-num { font-size: 1.15rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .stock-label { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .stock-num { font-size: 1.2rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; color: #f1f5f9; }
+    .stock-label { font-size: 0.68rem; color: #cbd5e1; font-weight: 600; }
 
     .tag-list {
       display: flex;
@@ -724,13 +722,18 @@
 
     /* Intro / Shop / End Views */
     .hero-bar-glow {
-      border-radius: 20px;
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(244, 63, 142, 0.18), transparent 65%),
-        radial-gradient(ellipse 75% 55% at 50% 100%, rgba(34, 211, 238, 0.14), transparent 65%),
-        rgba(10, 14, 32, 0.72);
-      box-shadow: 0 0 40px rgba(34, 211, 238, 0.14), inset 0 0 32px rgba(244, 63, 142, 0.10);
+      width: 100%;
+      min-height: 410px;
+      justify-content: center;
+      border-radius: 18px;
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      background-image:
+        linear-gradient(180deg, rgba(6, 9, 24, 0.58) 0%, rgba(6, 9, 24, 0.72) 100%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%230b0d24'/><stop offset='100%' stop-color='%23190b24'/></linearGradient><radialGradient id='g1' cx='22%' cy='20%' r='45%'><stop offset='0%' stop-color='%2322d3ee' stop-opacity='0.28'/><stop offset='100%' stop-color='%2322d3ee' stop-opacity='0'/></radialGradient><radialGradient id='g2' cx='80%' cy='22%' r='45%'><stop offset='0%' stop-color='%23f43f8e' stop-opacity='0.28'/><stop offset='100%' stop-color='%23f43f8e' stop-opacity='0'/></radialGradient></defs><rect width='800' height='460' fill='url(%23bg)'/><rect width='800' height='460' fill='url(%23g1)'/><rect width='800' height='460' fill='url(%23g2)'/><rect x='70' y='110' width='660' height='8' rx='4' fill='%231e2448'/><rect x='70' y='195' width='660' height='8' rx='4' fill='%231e2448'/><g opacity='0.55'><rect x='110' y='62' width='22' height='48' rx='4' fill='%2322d3ee'/><rect x='144' y='52' width='20' height='58' rx='4' fill='%23a78bfa'/><rect x='176' y='68' width='24' height='42' rx='4' fill='%23f43f8e'/><rect x='230' y='56' width='20' height='54' rx='4' fill='%23fbbf24'/><rect x='550' y='60' width='22' height='50' rx='4' fill='%23f43f8e'/><rect x='584' y='50' width='20' height='60' rx='4' fill='%2322d3ee'/><rect x='616' y='66' width='24' height='44' rx='4' fill='%23a78bfa'/><rect x='654' y='58' width='18' height='52' rx='4' fill='%2334d399'/></g><g opacity='0.42'><rect x='128' y='148' width='20' height='47' rx='4' fill='%23fbbf24'/><rect x='160' y='138' width='22' height='57' rx='4' fill='%2334d399'/><rect x='580' y='142' width='22' height='53' rx='4' fill='%2322d3ee'/><rect x='614' y='150' width='20' height='45' rx='4' fill='%23f43f8e'/><rect x='648' y='136' width='22' height='59' rx='4' fill='%23a78bfa'/></g><rect x='0' y='322' width='800' height='14' fill='%2322d3ee' opacity='0.5'/><rect x='0' y='336' width='800' height='124' fill='%23080a1a' opacity='0.88'/><line x1='0' y1='322' x2='800' y2='322' stroke='%2367e8f9' stroke-width='2.5' opacity='0.75'/><g opacity='0.35'><rect x='120' y='356' width='46' height='104' rx='8' fill='%23f43f8e'/><rect x='377' y='356' width='46' height='104' rx='8' fill='%2322d3ee'/><rect x='634' y='356' width='46' height='104' rx='8' fill='%23a78bfa'/></g></svg>");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.16), inset 0 0 42px rgba(244, 63, 142, 0.14);
+      padding: 36px 24px !important;
     }
     .hero {
       text-align: center;
@@ -742,6 +745,7 @@
     }
 
     .hero-neon {
+      font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
       font-size: 2.3rem;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -769,16 +773,18 @@
     }
 
     .primary-btn {
+      font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+      text-transform: uppercase;
       background: linear-gradient(135deg, #0891b2 0%, #6366f1 50%, #db2777 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #fff;
-      font-weight: 800;
-      font-size: 1.02rem;
-      padding: 13px 32px;
+      font-weight: 700;
+      font-size: 1.28rem;
+      padding: 13px 38px;
       border-radius: 14px;
-      letter-spacing: 0.05em;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-      box-shadow: 0 0 22px rgba(99, 102, 241, 0.42), 0 8px 24px rgba(219, 39, 119, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      letter-spacing: 0.12em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.45), 0 8px 24px rgba(219, 39, 119, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
     .primary-btn:hover {
       transform: translateY(-2px);
@@ -967,7 +973,7 @@
               <div class="stock-label">Przekąski</div>
             </div>
             <div class="stock-item" id="stkShotBox">
-              <div class="stock-emoji">🥃</div>
+              <div class="stock-emoji"><svg viewBox="0 0 24 24" width="24" height="24" style="display:inline-block;vertical-align:-3px;filter:drop-shadow(0 0 5px rgba(103,232,249,0.55));" fill="none"><path d="M5 4 H19 L17 20 H7 Z" stroke="#a5f3fc" stroke-width="2" fill="rgba(165,243,252,0.12)" stroke-linejoin="round"/><path d="M6.4 10 H17.6 L16.6 18.5 H7.4 Z" fill="rgba(34,211,238,0.55)"/><line x1="8.5" y1="6" x2="9.2" y2="17" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-linecap="round"/></svg></div>
               <div class="stock-num" id="stkShot">4</div>
               <div class="stock-label">Shoty</div>
             </div>
@@ -2841,7 +2847,7 @@
         if (k === "beer") return "🍺";
         if (k === "drink") return "🍸";
         if (k === "snack") return "🥨";
-        if (k === "shot") return "🥃";
+        if (k === "shot") return '<svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:-3px;filter:drop-shadow(0 0 5px rgba(103,232,249,0.55));" fill="none"><path d="M5 4 H19 L17 20 H7 Z" stroke="#a5f3fc" stroke-width="2" fill="rgba(165,243,252,0.12)" stroke-linejoin="round"/><path d="M6.4 10 H17.6 L16.6 18.5 H7.4 Z" fill="rgba(34,211,238,0.55)"/><line x1="8.5" y1="6" x2="9.2" y2="17" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-linecap="round"/></svg>';
         if (k === "lux") return "🍾";
         if (k === "cigs") return "🚬";
         if (k === "burger") return "🍔";
@@ -3439,7 +3445,7 @@
       function renderIntro() {
         return `
           <div class="hero hero-bar-glow">
-            <div style="font-size:3rem;">🌃🍸</div>
+            <div style="font-size:3.2rem;filter:drop-shadow(0 0 18px rgba(34,211,238,0.45));">🍸</div>
             <div class="hero-neon">Neon Bar</div>
             <p>
               Witaj na nocnej zmianie! Obsługuj klientów z magazynu, reaguj na awarie i bójki,
@@ -3486,7 +3492,7 @@
           if (fx.beer) tags.push(`<span class="fx pos">+${fx.beer} 🍺</span>`);
           if (fx.drink) tags.push(`<span class="fx pos">+${fx.drink} 🍸</span>`);
           if (fx.snack) tags.push(`<span class="fx pos">+${fx.snack} 🥨</span>`);
-          if (fx.shot) tags.push(`<span class="fx pos">+${fx.shot} 🥃</span>`);
+          if (fx.shot) tags.push(`<span class="fx pos">+${fx.shot} <svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:-3px;filter:drop-shadow(0 0 5px rgba(103,232,249,0.55));" fill="none"><path d="M5 4 H19 L17 20 H7 Z" stroke="#a5f3fc" stroke-width="2" fill="rgba(165,243,252,0.12)" stroke-linejoin="round"/><path d="M6.4 10 H17.6 L16.6 18.5 H7.4 Z" fill="rgba(34,211,238,0.55)"/><line x1="8.5" y1="6" x2="9.2" y2="17" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-linecap="round"/></svg></span>`);
           if (fx.lux) tags.push(`<span class="fx pos">+${fx.lux} 🍾</span>`);
           if (fx.cigs) tags.push(`<span class="fx pos">+${fx.cigs} 🚬</span>`);
           if (fx.burger) tags.push(`<span class="fx pos">+${fx.burger} 🍔</span>`);
@@ -3603,7 +3609,7 @@
                 <button class="buy-btn" data-supply="snack" ${state.money < prices.snack ? "disabled" : ""}>Kup za ${prices.snack} zł</button>
               </div>
               <div class="shop-item">
-                <div><h4>🥃 +4 Shoty</h4><p>Tani, szybki towar na tłumy i weekendowe kolejki.</p></div>
+                <div><h4><svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:-3px;filter:drop-shadow(0 0 5px rgba(103,232,249,0.55));" fill="none"><path d="M5 4 H19 L17 20 H7 Z" stroke="#a5f3fc" stroke-width="2" fill="rgba(165,243,252,0.12)" stroke-linejoin="round"/><path d="M6.4 10 H17.6 L16.6 18.5 H7.4 Z" fill="rgba(34,211,238,0.55)"/><line x1="8.5" y1="6" x2="9.2" y2="17" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-linecap="round"/></svg> +4 Shoty</h4><p>Tani, szybki towar na tłumy i weekendowe kolejki.</p></div>
                 <button class="buy-btn" data-supply="shot" ${state.money < prices.shot ? "disabled" : ""}>Kup za ${prices.shot} zł</button>
               </div>
               <div class="shop-item">
