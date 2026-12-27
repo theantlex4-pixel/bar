@@ -134,6 +134,109 @@
     .pill.cyan { border-color: rgba(34,211,238,0.45); color: #a5f3fc; }
     .pill.pink { border-color: rgba(244,63,142,0.45); color: #fbcfe8; }
     .pill.amber { border-color: rgba(251,191,36,0.45); color: #fde68a; }
+    .pill.weekend {
+      border-color: rgba(244, 63, 142, 0.8);
+      background: linear-gradient(90deg, rgba(244,63,142,0.22), rgba(251,191,36,0.2));
+      color: #fde68a;
+      box-shadow: 0 0 14px rgba(244,63,142,0.28);
+    }
+
+    /* Dynamic screen atmosphere based on bar stats */
+    body.mood-hype {
+      background-image:
+        radial-gradient(ellipse 80% 55% at 15% 0%, rgba(34, 211, 238, 0.24), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 85% 10%, rgba(244, 63, 142, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(167, 139, 250, 0.16), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    }
+    body.mood-chaos::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 90px rgba(244, 63, 94, 0.35);
+      animation: neonFlicker 2.4s infinite;
+      z-index: 40;
+    }
+    body.mood-chaos .brand-icon {
+      animation: neonFlicker 1.3s infinite;
+      border-color: rgba(251, 113, 133, 0.85);
+    }
+    @keyframes neonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.45; }
+    }
+
+    /* Nightly event banner */
+    .event-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      font-size: 0.82rem;
+      color: #e9d5ff;
+      margin-bottom: 12px;
+    }
+    .event-banner.match {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #a7f3d0;
+    }
+    .event-banner.karaoke {
+      background: rgba(244, 63, 142, 0.13);
+      border-color: rgba(244, 63, 142, 0.45);
+      color: #fbcfe8;
+    }
+    .event-banner.retro {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: #a5f3fc;
+    }
+    .event-banner.weekend {
+      background: linear-gradient(90deg, rgba(244, 63, 142, 0.16), rgba(251, 191, 36, 0.14));
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    /* Urgent Decision Timer */
+    .timer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .timer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+    }
+    .timer-head.urgent {
+      color: var(--red);
+      animation: pulseWarn 0.6s ease-in-out infinite;
+    }
+    .timer-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber), var(--pink));
+      transition: width 0.25s linear;
+    }
+    .timer-fill.urgent {
+      background: linear-gradient(90deg, var(--red), #ef4444);
+    }
 
     button {
       font-family: inherit;
@@ -324,17 +427,59 @@
     }
 
     .portrait {
-      width: 88px;
-      height: 88px;
-      min-width: 88px;
-      border-radius: 16px;
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      border-radius: 22px;
       display: grid;
       place-items: center;
       font-size: 42px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.12), rgba(0,0,0,0.35));
-      box-shadow: inset 0 0 22px rgba(34,211,238,0.14);
+      border: 1.5px solid rgba(34,211,238,0.45);
+      background: radial-gradient(circle at 30% 22%, rgba(34,211,238,0.22), rgba(10,14,32,0.92));
+      box-shadow: 0 0 22px rgba(34,211,238,0.18), inset 0 0 24px rgba(34,211,238,0.16);
       position: relative;
+      overflow: hidden;
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 17px;
+      border: 1px dashed rgba(255,255,255,0.16);
+      pointer-events: none;
+    }
+    .portrait svg {
+      width: 72px;
+      height: 72px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px rgba(34,211,238,0.45));
+    }
+    .portrait .avatar-emoji {
+      position: relative;
+      z-index: 1;
+      font-size: 44px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+    }
+    .portrait.vip {
+      border-color: rgba(251,191,36,0.7);
+      background: radial-gradient(circle at 30% 22%, rgba(251,191,36,0.26), rgba(24,18,12,0.92));
+      box-shadow: 0 0 24px rgba(251,191,36,0.22), inset 0 0 22px rgba(251,191,36,0.16);
+    }
+    .portrait.incydent {
+      border-color: rgba(244,63,142,0.72);
+      background: radial-gradient(circle at 30% 22%, rgba(244,63,142,0.28), rgba(26,10,20,0.92));
+      box-shadow: 0 0 24px rgba(244,63,142,0.25), inset 0 0 22px rgba(244,63,142,0.18);
+    }
+    .portrait.watek {
+      border-color: rgba(167,139,250,0.72);
+      background: radial-gradient(circle at 30% 22%, rgba(167,139,250,0.28), rgba(18,12,34,0.92));
+      box-shadow: 0 0 24px rgba(167,139,250,0.22), inset 0 0 22px rgba(167,139,250,0.16);
+    }
+    .portrait.okazja {
+      border-color: rgba(52,211,153,0.68);
+      background: radial-gradient(circle at 30% 22%, rgba(52,211,153,0.24), rgba(10,24,20,0.92));
+      box-shadow: 0 0 24px rgba(52,211,153,0.2), inset 0 0 22px rgba(52,211,153,0.14);
     }
 
     .card-title-group h2 {
@@ -432,29 +577,29 @@
     .fx.cost { color: #fde68a; background: rgba(251,191,36,0.13); }
     .fx.thread { color: #ddd6fe; background: rgba(167,139,250,0.18); }
 
-    /* Feedback Toast inside stage */
+    /* Feedback Toast (top-right, never covers buttons) */
     .toast-bar {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(24px);
+      top: 16px;
+      right: 16px;
+      transform: translateY(-18px);
       background: rgba(12, 16, 36, 0.96);
       border: 1px solid rgba(34,211,238,0.55);
       box-shadow: 0 12px 35px rgba(0,0,0,0.55), 0 0 20px rgba(34,211,238,0.22);
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.25s ease;
       z-index: 50;
-      max-width: 92vw;
+      max-width: min(92vw, 420px);
       text-align: center;
     }
     .toast-bar.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
     }
 
     /* Sidebar */
@@ -718,9 +863,10 @@
         </div>
       </div>
       <div class="top-right">
-        <span class="pill cyan" id="pillNight">🌙 Noc 1 / 5</span>
-        <span class="pill pink" id="pillCard">🃏 Karta 0 / 6</span>
+        <span class="pill cyan" id="pillNight">🌙 Noc 1 / 7 • Pon</span>
+        <span class="pill pink" id="pillCard">🃏 Karta 0 / 5</span>
         <span class="pill amber" id="pillBest">🏆 Rekord: 0 zł</span>
+        <button class="icon-btn" id="btnMusic" title="Włącz / wyłącz muzykę synthwave">🎵 Muzyka</button>
         <button class="icon-btn" id="btnSound" title="Włącz / wyłącz dźwięk">🔊 Dźwięk</button>
         <button class="icon-btn" id="btnRestart" title="Zacznij od nowa">↻ Reset</button>
       </div>
@@ -729,7 +875,7 @@
     <!-- Core Metrics -->
     <section class="stats-grid" aria-label="Statystyki baru">
       <div class="stat-card" id="statMoneyCard">
-        <div class="stat-head"><span>💰 Kasa</span><span>cel &gt; 0 zł</span></div>
+        <div class="stat-head"><span>💰 Kasa</span><span>min. 0 zł</span></div>
         <div class="stat-val">
           <span id="valMoney">130 zł</span>
           <span class="preview-delta" id="prevMoney"></span>
@@ -792,6 +938,21 @@
               <div class="stock-num" id="stkSnack">4</div>
               <div class="stock-label">Przekąski</div>
             </div>
+            <div class="stock-item" id="stkShotBox">
+              <div class="stock-emoji">🥃</div>
+              <div class="stock-num" id="stkShot">4</div>
+              <div class="stock-label">Shoty</div>
+            </div>
+            <div class="stock-item" id="stkLuxBox">
+              <div class="stock-emoji">🍾</div>
+              <div class="stock-num" id="stkLux">1</div>
+              <div class="stock-label">Lux Alk.</div>
+            </div>
+            <div class="stock-item" id="stkCigsBox">
+              <div class="stock-emoji">🚬</div>
+              <div class="stock-num" id="stkCigs">2</div>
+              <div class="stock-label">Papierosy</div>
+            </div>
           </div>
         </div>
 
@@ -805,9 +966,17 @@
 
         <!-- Upgrades -->
         <div class="panel">
-          <div class="panel-title"><span>⚡ Ulepszenia lokalu</span><span id="upgradeCount">0/5</span></div>
+          <div class="panel-title"><span>⚡ Ulepszenia lokalu</span><span id="upgradeCount">0/4</span></div>
           <div class="tag-list" id="upgradesList">
             <div class="muted-empty">Kup ulepszenia w hurtowni po zakończeniu nocy.</div>
+          </div>
+        </div>
+
+        <!-- Nightly Staff -->
+        <div class="panel">
+          <div class="panel-title"><span>🦍 Ochrona (tylko dziś)</span><span id="bouncerBadge">Brak</span></div>
+          <div class="tag-list" id="bouncerStatus">
+            <div class="muted-empty">Wynajmij ochroniarza w hurtowni na jedną noc.</div>
           </div>
         </div>
 
@@ -870,6 +1039,7 @@
 
       const sfx = {
         click: () => playTone(520, 0.06, "triangle", 0.04, 680),
+        tick: () => playTone(820, 0.045, "square", 0.025, 620),
         cash: () => {
           playTone(660, 0.08, "sine", 0.055);
           setTimeout(() => playTone(880, 0.14, "sine", 0.055), 65);
@@ -885,6 +1055,61 @@
           setTimeout(() => playTone(180, 0.35, "sawtooth", 0.05, 110), 190);
         }
       };
+
+      /* Procedural Synthwave Ambient Loop (toggleable) */
+      let musicOn = false;
+      let musicTimer = null;
+      let musicStep = 0;
+      const synthBass = [110, 110, 87.31, 98, 130.81, 130.81, 98, 82.41];
+      const synthArp = [440, 523.25, 659.25, 523.25, 349.23, 440, 523.25, 392];
+
+      function playMusicStep() {
+        if (!musicOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const idx = musicStep % synthBass.length;
+        // Soft bass pulse
+        const bOsc = ctx.createOscillator();
+        const bGain = ctx.createGain();
+        bOsc.type = "triangle";
+        bOsc.frequency.setValueAtTime(synthBass[idx], t);
+        bGain.gain.setValueAtTime(0.028, t);
+        bGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        bOsc.connect(bGain);
+        bGain.connect(ctx.destination);
+        bOsc.start(t);
+        bOsc.stop(t + 0.4);
+        // Subtle synthwave arp
+        const aOsc = ctx.createOscillator();
+        const aGain = ctx.createGain();
+        aOsc.type = "sine";
+        aOsc.frequency.setValueAtTime(synthArp[idx], t + 0.08);
+        aGain.gain.setValueAtTime(0.012, t + 0.08);
+        aGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+        aOsc.connect(aGain);
+        aGain.connect(ctx.destination);
+        aOsc.start(t + 0.08);
+        aOsc.stop(t + 0.36);
+
+        musicStep += 1;
+        const tempoMs = state && getNightConfig(state.night).weekend ? 340 : 440;
+        musicTimer = setTimeout(playMusicStep, tempoMs);
+      }
+
+      function toggleMusic() {
+        musicOn = !musicOn;
+        const btn = document.getElementById("btnMusic");
+        if (btn) btn.textContent = musicOn ? "🎶 Muzyka: ON" : "🎵 Muzyka";
+        if (musicOn) {
+          if (!soundOn) soundOn = true;
+          clearTimeout(musicTimer);
+          playMusicStep();
+        } else {
+          clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+      }
 
       /* -----------------------------
          Catalog: Threads & Upgrades
@@ -905,38 +1130,67 @@
           id: "nalewak",
           name: "Szybki Nalewak",
           emoji: "⚡",
-          cost: 85,
-          desc: "+8 zł napiwku za każdą sprzedaną kartę z Piwem lub Drinkiem."
+          cost: 95,
+          desc: "+8 zł napiwku za każdą płatną kartę z Piwem lub Drinkiem."
         },
         {
           id: "audio",
           name: "System Audio Pro",
           emoji: "🎛️",
-          cost: 95,
+          cost: 105,
           desc: "+5 Klimatu automatycznie na koniec każdej nocy."
-        },
-        {
-          id: "ochroniarz",
-          name: "Ochroniarz „Kafar”",
-          emoji: "🦍",
-          cost: 110,
-          desc: "Zmniejsza wszystkie straty Porządku o 40%."
         },
         {
           id: "neon2",
           name: "Neonowy Szyld 2.0",
           emoji: "✨",
-          cost: 100,
-          desc: "+6 Reputacji na koniec nocy i częstsze wizyty VIP-ów."
+          cost: 115,
+          desc: "+3 Reputacji na koniec nocy i częstsze wizyty VIP-ów."
         },
         {
           id: "kredens",
           name: "Kredens VIP",
           emoji: "🥂",
-          cost: 120,
+          cost: 135,
           desc: "Co noc darmowy +1 Drink i +1 Piwo do magazynu."
         }
       ];
+
+      const NIGHT_SCHEDULE = [
+        { name: "Poniedziałek", short: "Pon", cards: 8,  rent: 25, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: null },
+        { name: "Wtorek",       short: "Wt",  cards: 9,  rent: 30, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "retro", icon: "🕹️", label: "Noc Retro", desc: "+4 Klimatu na start zmiany i luźna atmosfera.", cls: "retro" } },
+        { name: "Środa",        short: "Śr",  cards: 10, rent: 35, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "karaoke", icon: "🎤", label: "Noc Karaoke", desc: "+2 Klimatu za każdego obsłużonego klienta!", cls: "karaoke" } },
+        { name: "Czwartek",     short: "Czw", cards: 11, rent: 40, weekend: false, incidentWeight: 2, wear: 0, bouncerCost: 45, event: { id: "match", icon: "⚽", label: "Mecz w TV", desc: "Tłum na piwo (+więcej kart z piwem), ale większe ryzyko bójki!", cls: "match" } },
+        { name: "Piątek",       short: "Pt",  cards: 13, rent: 55, weekend: true,  incidentWeight: 3, wear: 5, bouncerCost: 60, event: { id: "weekend", icon: "🔥", label: "Gorączka Piątku", desc: "Droższa hurtownia, zegar 10s na incydentach i tłum!", cls: "weekend" } },
+        { name: "Sobota",       short: "Sob", cards: 14, rent: 65, weekend: true,  incidentWeight: 4, wear: 8, bouncerCost: 60, event: { id: "weekend", icon: "💥", label: "Szczyt Weekendu", desc: "Najwięcej gości, najwyższy czynsz i ryzyko awarii!", cls: "weekend" } },
+        { name: "Niedziela",    short: "Nd",  cards: 12, rent: 50, weekend: true,  incidentWeight: 3, wear: 4, bouncerCost: 60, event: { id: "weekend", icon: "🛋️", label: "Niedzielny After", desc: "Weekendowy poślizg: droższa hurtownia i zmęczeni goście.", cls: "weekend" } }
+      ];
+
+      function getSupplyPrices(nightCfg) {
+        if (nightCfg && nightCfg.weekend) {
+          return { beer: 22, drink: 32, snack: 18, shot: 22, lux: 55, cigs: 26, clean: 30, weekend: true };
+        }
+        return { beer: 16, drink: 24, snack: 14, shot: 16, lux: 40, cigs: 20, clean: 24, weekend: false };
+      }
+
+      function getNightConfig(nightNum) {
+        if (nightNum <= NIGHT_SCHEDULE.length) return NIGHT_SCHEDULE[nightNum - 1];
+        const days = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"];
+        const idx = (nightNum - 1) % 7;
+        const base = NIGHT_SCHEDULE[idx];
+        const weekBonus = Math.floor((nightNum - 1) / 7) * 15;
+        return {
+          name: days[idx],
+          short: base.short,
+          cards: Math.min(12, base.cards + Math.floor((nightNum - 1) / 7)),
+          rent: base.rent + weekBonus,
+          weekend: base.weekend,
+          incidentWeight: base.incidentWeight + 1,
+          wear: base.wear + (base.weekend ? 2 : 0),
+          bouncerCost: base.bouncerCost + Math.floor((nightNum - 1) / 7) * 10,
+          event: base.event
+        };
+      }
 
       /* -----------------------------
          Deck of Cards (polish, branching threads)
@@ -979,10 +1233,10 @@
             text: "„Miałam okropny dzień. Potrzebuję mocnego neonowego drinka i chwili spokoju.”",
             choices: [
               {
-                label: "Autorski drink na koszt klasy",
+                label: "Autorski drink na koszt lokalu",
                 stock: { drink: 1 },
-                fx: { money: 44, vibe: 4, rep: 6 },
-                msg: "Marta zachwycona — wróci z zespołem!"
+                fx: { vibe: 8, rep: 12 },
+                msg: "Marta zachwycona darmowym drinkiem — opowie o lokalu całemu zespołowi!"
               },
               {
                 label: "Przekąska zamiast alkoholu",
@@ -1234,12 +1488,13 @@
             name: "Kot „Neon” robi show",
             role: "Maskotka baru",
             requiresThread: "kot_barowy",
+            chance: 0.4,
             text: "Kot zasnął na ciepłym wzmacniaczu. Turyści robią zdjęcia i wrzucają extra napiwki do słoika!",
             choices: [
               {
                 label: "Zbierz napiwki ze słoika",
-                fx: { money: 32, vibe: 9, rep: 5 },
-                msg: "Ten kot sam na siebie zarabia!"
+                fx: { money: 16, vibe: 5, rep: 3, order: -2 },
+                msg: "Kot sam na siebie zarabia, choć zostawił trochę sierści."
               }
             ]
           },
@@ -1401,19 +1656,59 @@
             id: "neon_flicker",
             category: "incydent",
             emoji: "💡",
-            name: "Awaria neonu „BAR”",
+            name: "Awaria jednej litery neonu „BAR”",
             role: "Usterka techniczna",
             text: "Litera „B” mruga i iskrzy nad wejściem. Jeśli zgaśnie, z daleka będziesz wyglądać jak zamknięty sklep.",
             choices: [
               {
-                label: "Wezwij elektryka od ręki (25 zł)",
-                fx: { money: -25, vibe: 7, rep: 4 },
-                msg: "Neon świeci mocniej niż kiedykolwiek!"
+                label: "Wezwij elektryka od ręki (50 zł)",
+                fx: { money: -50, vibe: 5, rep: 3 },
+                msg: "Litera naprawiona — neon znów świeci równo!"
               },
               {
                 label: "Prowizorka taśmą izolacyjną",
-                fx: { order: -4, vibe: -5 },
-                msg: "Mruga dalej, ale jakoś działa."
+                fx: { order: -5, vibe: -15 },
+                msg: "Mruga dalej, goście kręcą nosem."
+              }
+            ]
+          },
+          {
+            id: "neon_dead",
+            category: "incydent",
+            emoji: "🌑",
+            name: "Padł cały neon nad wejściem!",
+            role: "Poważna awaria",
+            text: "Cały szyld „NEON BAR” zgasł z głośnym trzaskiem! Ulica przed lokalem wygląda jak opuszczona brama.",
+            choices: [
+              {
+                label: "Wezwij ekipę elektryków (75 zł)",
+                fx: { money: -75, vibe: 6, rep: 4 },
+                msg: "Droga naprawa, ale cały neon znów błyszczy!"
+              },
+              {
+                label: "Zostaw ciemny szyld do jutra",
+                fx: { vibe: -22, order: -8, rep: -6 },
+                msg: "Wiele osób przeszło obok, myśląc że zamknięte."
+              }
+            ]
+          },
+          {
+            id: "cut_cable",
+            category: "incydent",
+            emoji: "✂️",
+            name: "Przecięty kabel za barem",
+            role: "Awaria elektryczna",
+            text: "Ktoś niechcący przeciął zasilanie części oświetlenia i kostkarki za ladą. Sypią się iskry!",
+            choices: [
+              {
+                label: "Wezwij elektryka (50 zł)",
+                fx: { money: -50, order: 2, vibe: 2 },
+                msg: "Kabel bezpiecznie wymieniony."
+              },
+              {
+                label: "Owiń taśmą i pracuj po ciemku",
+                fx: { order: -12, vibe: -10 },
+                msg: "Prowizorka przy barze mocno obniżyła klimat i porządek."
               }
             ]
           },
@@ -1426,10 +1721,10 @@
             text: "„Mogę zagrać akustyczny set na 20 minut. Nie chcę kasy — wystarczy jedno piwo i kapelusz przy barze.”",
             choices: [
               {
-                label: "Daj piwo i rozkręć koncert",
+                label: "Daj darmowe piwo i rozkręć koncert",
                 stock: { beer: 1 },
-                fx: { money: 20, vibe: 12, rep: 6 },
-                msg: "Cudowna atmosfera! Ludzie śpiewali refren."
+                fx: { vibe: 12, rep: 6 },
+                msg: "Cudowna atmosfera! Ludzie śpiewali refren, a Ola grała za samo piwo."
               },
               {
                 label: "Dziś puszczamy tylko playlistę",
@@ -1470,16 +1765,23 @@
             text: "Grupa modnie ubranych gości zajmuje lożę i od progu prosi o kolejkę dla wszystkich.",
             choices: [
               {
-                label: "Pełny serwis (1 Piwo + 1 Drink + 1 Przekąska)",
-                stock: { beer: 1, drink: 1, snack: 1 },
-                fx: { money: 92, vibe: 11, rep: 10, order: -4 },
+                label: "Stół VIP z butelką Lux (1 Lux + 1 Przekąska)",
+                stock: { lux: 1, snack: 1 },
+                fx: { money: 112, vibe: 12, rep: 12, order: -5 },
                 removeThread: "vip_polecenie",
-                msg: "Znakomity rachunek — właśnie po to otworzyłeś ten lokal!"
+                msg: "Elitarny wieczór — rachunek bije rekordy!"
               },
               {
-                label: "Skromny poczęstunek (1 Piwo)",
+                label: "Pełny serwis (1 Piwo + 1 Drink + 1 Przekąska)",
+                stock: { beer: 1, drink: 1, snack: 1 },
+                fx: { money: 68, vibe: 9, rep: 8, order: -7 },
+                removeThread: "vip_polecenie",
+                msg: "Świetny rachunek, choć narobili sporego zamieszania!"
+              },
+              {
+                label: "Skromne zamówienie (1 Piwo)",
                 stock: { beer: 1 },
-                fx: { money: 38, vibe: 4, rep: 3 },
+                fx: { money: 28, vibe: 3, rep: 2 },
                 removeThread: "vip_polecenie",
                 msg: "Trochę mniej niż liczyli, ale wciąż na plus."
               }
@@ -1543,17 +1845,441 @@
             emoji: "🧹",
             name: "Sąsiadka z piętra",
             role: "Złota rączka",
-            text: "„Widzę, że był ciężki ruch. Za 18 zł ogarnę szkło i przetrę podłogę, zanim wejdzie kolejna fala.”",
+            text: "„Widzę, że był ciężki ruch. Za 22 zł ogarnę szkło i przetrę podłogę, zanim wejdzie kolejna fala.”",
             choices: [
               {
-                label: "Wynajmij pomoc (18 zł)",
-                fx: { money: -18, order: 18, vibe: 3 },
+                label: "Wynajmij pomoc (22 zł)",
+                fx: { money: -22, order: 16, vibe: 3 },
                 msg: "Blat błyszczy jak nowy!"
               },
               {
                 label: "Poradzę sobie sam później",
-                fx: { order: -3 },
+                fx: { order: -5 },
                 msg: "Oszczędziłeś gotówkę, ale szklanki rosną."
+              }
+            ]
+          },
+          /* --- Nowe zdarzenia stratne i weekendowe --- */
+          {
+            id: "glass_break",
+            category: "incydent",
+            emoji: "🥂",
+            name: "Stłuczone szkło w tłumie",
+            role: "Strata w lokalu",
+            text: "Przechodzący gość potknął się przy barze i zwalił całą tacę kieliszków na podłogę!",
+            choices: [
+              {
+                label: "Zapłać za sprzątanie i nowe szkło (35 zł)",
+                fx: { money: -35, order: 2, vibe: -2 },
+                msg: "Droga wpadka, ale podłoga bezpieczna."
+              },
+              {
+                label: "Ogarnij sam między kolejkami",
+                fx: { order: -14, vibe: -8 },
+                msg: "Tłum się denerwował, a część szkła została pod stolikiem."
+              }
+            ]
+          },
+          {
+            id: "power_outage",
+            category: "incydent",
+            emoji: "🔌",
+            name: "Wyskoczyły korki!",
+            role: "Awaria zasilania",
+            text: "Muzyka i neony zgasły na środku zmiany. Goście świecą latarkami w telefonach i zaczynają marudzić.",
+            choices: [
+              {
+                label: "Awaryjny elektryk (32 zł)",
+                fx: { money: -32, vibe: 2, rep: 2 },
+                msg: "Prąd wrócił po 10 minutach, ale rachunek boli."
+              },
+              {
+                label: "Grzeb sam w skrzynce po ciemku",
+                fx: { vibe: -14, order: -10, rep: -5 },
+                msg: "Udało się włączyć, ale pół sali wyszło."
+              }
+            ]
+          },
+          {
+            id: "terminal_down",
+            category: "incydent",
+            emoji: "💳",
+            name: "Padł terminal płatniczy",
+            role: "Strata utargu",
+            text: "Cały stolik chciał zapłacić kartą, a terminal wyświetla tylko błąd sieci. Część gości nie ma gotówki.",
+            choices: [
+              {
+                label: "Spisz stratę na konto lokalu (-28 zł)",
+                fx: { money: -28, vibe: 2, rep: 2 },
+                msg: "Zachowałeś twarz, ale kasa dostała po kieszeni."
+              },
+              {
+                label: "Żądaj gotówki lub zastawu",
+                fx: { vibe: -10, order: -9, rep: -10 },
+                msg: "Głośna kłótnia przy wyjściu i złe opinie."
+              }
+            ]
+          },
+          {
+            id: "noise_complaint",
+            category: "incydent",
+            emoji: "🚓",
+            name: "Skarga sąsiadów na hałas",
+            role: "Interwencja patrolu",
+            text: "Przed drzwiami stoi patrol. „Dostaliśmy zgłoszenie o basach z trzeciego piętra. Ściszamy albo mandat.”",
+            choices: [
+              {
+                label: "Zapłać mandat i graj dalej (42 zł)",
+                fx: { money: -42, vibe: 3, rep: -4 },
+                msg: "Impreza trwa, ale mandat zabolał."
+              },
+              {
+                label: "Ścisz muzykę i przeproś patrol",
+                fx: { vibe: -15, rep: -6, order: 4 },
+                msg: "Goście jęknęli z zawodu — klimat wyraźnie siadł."
+              },
+              {
+                label: "Przekąska na zgodę dla sąsiada",
+                stock: { snack: 1 },
+                fx: { money: -15, vibe: -6, order: 2 },
+                msg: "Sąsiad odpuścił po krótkiej rozmowie."
+              }
+            ]
+          },
+          {
+            id: "flooded_wc",
+            category: "incydent",
+            emoji: "🚰",
+            name: "Zalana toaleta!",
+            role: "Koszmar weekendu",
+            text: "Ktoś urwał zawór w łazience i woda zaczyna podchodzić pod próg sali. Potrzebna szybka reakcja!",
+            choices: [
+              {
+                label: "Wezwij pogotowie hydrauliczne (40 zł)",
+                fx: { money: -40, order: 4 },
+                msg: "Uratowane! Portfel lżejszy, ale sala sucha."
+              },
+              {
+                label: "Zamknij toaletę do rana",
+                fx: { order: -16, vibe: -12, rep: -6 },
+                msg: "Kolejka na zewnątrz i kompletny bałagan."
+              }
+            ]
+          },
+          {
+            id: "fridge_fault",
+            category: "incydent",
+            emoji: "🧊",
+            name: "Awaria chłodni z piwem",
+            role: "Strata towaru",
+            text: "Lodówka za barem zaczęła buczeć i się wyłączyła. Jeśli nic nie zrobisz, część piwa się zepsuje!",
+            choices: [
+              {
+                label: "Szybki serwis chłodni (34 zł)",
+                fx: { money: -34, order: 2 },
+                msg: "Towar uratowany, ale nieplanowany wydatek boli."
+              },
+              {
+                label: "Wyrzuć ciepłe butelki (-2 Piwa)",
+                stock: { beer: 2 },
+                fx: { vibe: -6, rep: -2 },
+                msg: "Strata towaru zamiast gotówki."
+              },
+              {
+                label: "Sprzedawaj ciepłe jak leci",
+                fx: { vibe: -12, rep: -10, order: -4 },
+                msg: "Goście wylewają piwo do zlewu i narzekają."
+              }
+            ]
+          },
+          {
+            id: "stolen_tips",
+            category: "incydent",
+            emoji: "🕵️",
+            name: "Kradzież ze słoika napiwków",
+            role: "Incydent przy barze",
+            text: "Ktoś w kapturze sięgnął po słoik z napiwkami i wybiegł z lokalu!",
+            choices: [
+              {
+                label: "Pogoń go za bar i odzyskaj słoik",
+                fx: { order: -12, vibe: -4, rep: 5 },
+                msg: "Chaos przy drzwiach, ale napiwki ocalały."
+              },
+              {
+                label: "Odpuść — liczy się bezpieczeństwo",
+                fx: { money: -30, vibe: -6 },
+                msg: "Bolesna strata, ale uniknąłeś bójki."
+              }
+            ]
+          },
+          {
+            id: "drunk_regular",
+            category: "incydent",
+            emoji: "🥴",
+            name: "Awanturujący się bywalec",
+            role: "Trudny gość",
+            text: "Wylał drinka na kurtkę obcej osoby i krzyczy, że to nie jego wina. Sytuacja zaraz wybuchnie.",
+            choices: [
+              {
+                label: "Pokryj pranie kurtki (26 zł)",
+                fx: { money: -26, order: 2, rep: 4 },
+                msg: "Spór zażegnany Twoim kosztem."
+              },
+              {
+                label: "Wyproś awanturnika bez ceregieli",
+                fx: { order: -14, vibe: -5, rep: 2 },
+                msg: "Długo się szarpał przy wyjściu, ale w końcu wyszedł."
+              },
+              {
+                label: "Przeczekaj awanturę",
+                fx: { order: -20, vibe: -12, rep: -8 },
+                msg: "Totalny wstyd na całą salę."
+              }
+            ]
+          },
+          /* --- Nowi goście (Lux, Shoty, Papierosy i większa losowość) --- */
+          {
+            id: "bachelor_party",
+            category: "klient",
+            emoji: "🥳",
+            name: "Wieczór kawalerski",
+            role: "Głośna ekipa (5 osób)",
+            text: "„Pan młody wchodzi w nową erę! Polej kolejkę shotów albo otwórz coś z najwyższej półki!”",
+            choices: [
+              {
+                label: "Butelka Lux na stół (1 Lux)",
+                stock: { lux: 1 },
+                fx: { money: 92, vibe: 10, order: -6, rep: 7 },
+                msg: "Ekipa szaleje — najlepszy rachunek wieczoru!"
+              },
+              {
+                label: "Kolejka 3 shotów",
+                stock: { shot: 3 },
+                fx: { money: 48, vibe: 8, order: -5 },
+                msg: "Poleciały toasty przy całym barze!"
+              },
+              {
+                label: "Dwa piwa na start",
+                stock: { beer: 2 },
+                fx: { money: 40, vibe: 3 },
+                msg: "Spokojniejszy początek imprezy."
+              }
+            ]
+          },
+          {
+            id: "collector_vip",
+            category: "vip",
+            emoji: "🎩",
+            name: "Krystian „Koneser”",
+            role: "Przedsiębiorca z centrum",
+            text: "„Nie piję byle czego. Masz coś z limitowanej półki albo naprawdę solidnego drinka?”",
+            choices: [
+              {
+                label: "Luksusowy alkohol",
+                stock: { lux: 1 },
+                fx: { money: 95, vibe: 5, rep: 12 },
+                msg: "Krystian zachwycony — zostawił gruby napiwek!"
+              },
+              {
+                label: "Klasyczny drink",
+                stock: { drink: 1 },
+                fx: { money: 36, rep: 3 },
+                msg: "Kiwnął głową z umiarkowanym uznaniem."
+              },
+              {
+                label: "Brak — „dziś tylko standard”",
+                fx: { rep: -5, vibe: -2 },
+                msg: "Poszedł szukać bardziej ekskluzywnego baru."
+              }
+            ]
+          },
+          {
+            id: "influencer",
+            category: "vip",
+            emoji: "📸",
+            name: "Klaudia „Glow”",
+            role: "Twórczyni lifestyle",
+            text: "„Fajne neony! Jak zrobisz coś luksusowego do relacji, oznaczę Twój lokal dla 80 tysięcy obserwujących.”",
+            choices: [
+              {
+                label: "Luksusowy alkohol + show przy barze",
+                stock: { lux: 1 },
+                fx: { money: 85, vibe: 10, rep: 14 },
+                msg: "Rolka poszła w viral — świetny rozgłos!"
+              },
+              {
+                label: "Neonowy drink na szybko",
+                stock: { drink: 1 },
+                fx: { money: 38, vibe: 5, rep: 5 },
+                msg: "Ładne zdjęcie na stories."
+              },
+              {
+                label: "Nie bawię się w zdjęcia",
+                fx: { vibe: -3, rep: -4 },
+                msg: "Klaudia przewróciła oczami i wyszła."
+              }
+            ]
+          },
+          {
+            id: "anniversary_couple",
+            category: "klient",
+            emoji: "💍",
+            name: "Piotr i Magda",
+            role: "Rocznica ślubu",
+            text: "„Świętujemy pięć lat razem. Chętnie weźmiemy coś wyjątkowego do wzniesienia toastu.”",
+            choices: [
+              {
+                label: "Butelka Lux na toast",
+                stock: { lux: 1 },
+                fx: { money: 88, vibe: 11, rep: 8 },
+                msg: "Magda wzruszona — piękny wieczór!"
+              },
+              {
+                label: "Dwa drinki",
+                stock: { drink: 2 },
+                fx: { money: 68, vibe: 7, rep: 4 },
+                msg: "Udana rocznica w świetnym klimacie."
+              },
+              {
+                label: "Tylko przekąski",
+                stock: { snack: 1 },
+                fx: { money: 18, vibe: -2 },
+                msg: "Trochę skromnie jak na rocznicę."
+              }
+            ]
+          },
+          {
+            id: "rival_bartender",
+            category: "okazja",
+            emoji: "🧑‍🍳",
+            name: "Radek z „Księżyca”",
+            role: "Barman po zmianie",
+            text: "„Uff, co za noc… Rzuć szybkiego shota i paczkę fajek, to pogadamy o branży.”",
+            choices: [
+              {
+                label: "Shot + papierosy",
+                stock: { shot: 1, cigs: 1 },
+                fx: { money: 38, vibe: 6, rep: 5 },
+                msg: "Wymieniliście parę dobrych rad i pośmialiście się z klientów."
+              },
+              {
+                label: "Sam shot",
+                stock: { shot: 1 },
+                fx: { money: 16, vibe: 3 },
+                msg: "Krótki toast za barmańską brać."
+              },
+              {
+                label: "Odmów — „konkurencja”",
+                fx: { rep: -4, vibe: -2 },
+                msg: "Radek tylko się zaśmiał i poszedł dalej."
+              }
+            ]
+          },
+          {
+            id: "smoker_guest",
+            category: "klient",
+            emoji: "🚬",
+            name: "Bartek z tarasu",
+            role: "Nocny gawędziarz",
+            text: "„Zimno na zewnątrz, a mi się właśnie skończyły papierosy. Masz coś za ladą?”",
+            choices: [
+              {
+                label: "Paczka papierosów + piwo",
+                stock: { cigs: 1, beer: 1 },
+                fx: { money: 44, vibe: 4, rep: 2 },
+                msg: "Bartek zadowolony, wrócił na taras."
+              },
+              {
+                label: "Sama paczka papierosów",
+                stock: { cigs: 1 },
+                fx: { money: 24, vibe: 2 },
+                msg: "Szybka sprzedaż z lady."
+              },
+              {
+                label: "Nie prowadzimy",
+                fx: { vibe: -2 },
+                msg: "Poszedł szukać nocnego sklepu."
+              }
+            ]
+          },
+          {
+            id: "concert_crew",
+            category: "klient",
+            emoji: "🤘",
+            name: "Spóźnieni koncertowicze",
+            role: "Grupa fanów rocka",
+            text: "„Koncert właśnie się skończył i wszyscy jesteśmy głodni! Polej po shocie i rzuć coś do chrupania!”",
+            choices: [
+              {
+                label: "2 Shoty + przekąska",
+                stock: { shot: 2, snack: 1 },
+                fx: { money: 48, vibe: 9, order: -3 },
+                msg: "Głośno, ale klimat jak na afterparty!"
+              },
+              {
+                label: "2 Piwa na drogę",
+                stock: { beer: 2 },
+                fx: { money: 42, vibe: 4 },
+                msg: "Szybki zarobek po koncercie."
+              },
+              {
+                label: "Zamykamy — nie tym razem",
+                fx: { vibe: -5, rep: -3 },
+                msg: "Poszli dalej rozgoryczeni."
+              }
+            ]
+          },
+          {
+            id: "pan_henryk",
+            category: "klient",
+            emoji: "👴",
+            name: "Pan Henryk",
+            role: "Stały bywalec dzielnicy",
+            text: "„Młody, pamiętam jeszcze jak tu był kiosk. Daj shota i paczkę papierosów, posiedzę chwilę w rogu.”",
+            choices: [
+              {
+                label: "Shot + papierosy",
+                stock: { shot: 1, cigs: 1 },
+                fx: { money: 36, vibe: 3, rep: 4 },
+                msg: "Pan Henryk opowiedział świetną historię sprzed lat."
+              },
+              {
+                label: "Samo piwo",
+                stock: { beer: 1 },
+                fx: { money: 20, vibe: 2 },
+                msg: "Spokojny wieczór przy stoliku."
+              },
+              {
+                label: "Dziś brak towaru",
+                fx: { rep: -3 },
+                msg: "Pokiwał głową i poszedł do domu."
+              }
+            ]
+          },
+          {
+            id: "zosia_clubber",
+            category: "klient",
+            emoji: "💃",
+            name: "Zosia",
+            role: "Bywalczyni klubowa",
+            text: "„Dopiero zaczynamy noc! Masz coś szybkiego, żeby się rozkręcić?”",
+            choices: [
+              {
+                label: "2 Shoty na rozgrzewkę",
+                stock: { shot: 2 },
+                fx: { money: 34, vibe: 8, order: -2 },
+                msg: "Zosia w świetnym nastroju, porwała znajomych do tańca!"
+              },
+              {
+                label: "Autorski drink",
+                stock: { drink: 1 },
+                fx: { money: 36, vibe: 6, rep: 2 },
+                msg: "Bardzo smakowało."
+              },
+              {
+                label: "Brak — tylko woda",
+                fx: { vibe: -4 },
+                msg: "Poszła do klubu obok."
               }
             ]
           }
@@ -1563,8 +2289,8 @@
       /* -----------------------------
          Game State
       ----------------------------- */
-      const MAX_NIGHTS = 5;
-      const BEST_KEY = "neon_bar_html_best_v1";
+      const MAX_NIGHTS = 7;
+      const BEST_KEY = "neon_bar_html_best_v2";
 
       function loadBest() {
         try {
@@ -1582,25 +2308,28 @@
       let state = null;
 
       function createInitialState() {
+        const cfg = getNightConfig(1);
         return {
           mode: "intro", // intro | play | shop | win | lose
           endless: false,
           night: 1,
           cardIndex: 0,
-          cardsPerNight: 6,
+          cardsPerNight: cfg.cards,
           money: 130,
           vibe: 60,
           order: 65,
-          rep: 40,
-          stock: { beer: 6, drink: 4, snack: 4 },
+          rep: 25,
+          stock: { beer: 6, drink: 4, snack: 4, shot: 4, lux: 1, cigs: 2 },
           threads: [],
           upgrades: [],
+          bouncerActive: false,
           seenUnique: [],
           usedThisNight: [],
           currentCard: null,
           nightEarned: 0,
           nightServed: 0,
-          nightRent: 25,
+          nightRent: cfg.rent,
+          nightWear: 0,
           totalServed: 0,
           loseReason: "",
           log: []
@@ -1630,7 +2359,164 @@
         el.style.borderColor = color;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+      function hideToast() {
+        const el = document.getElementById("toast");
+        clearTimeout(toastTimer);
+        if (el) el.classList.remove("show");
+      }
+
+      /* -----------------------------
+         Decision Timer (urgent incidents)
+      ----------------------------- */
+      const URGENT_WEEKDAY_IDS = new Set([
+        "brawl",
+        "flooded_wc",
+        "power_outage",
+        "noise_complaint",
+        "stolen_tips",
+        "borsuk_revenge"
+      ]);
+      let cardTimerId = null;
+      let cardTimerRemaining = 0;
+      let cardTimerTotal = 0;
+      let cardTimerForCard = null;
+
+      function getCardTimeLimit(card) {
+        if (!card || !state) return 0;
+        const cfg = getNightConfig(state.night);
+        const isTimed = card.category === "incydent" || card.id === "borsuk_revenge" || card.id === "sanepid_followup" || card.id === "bad_beer";
+        if (!isTimed) return 0;
+        return cfg.weekend ? 5 : 10;
+      }
+
+      function getTimeoutChoiceIndex(card) {
+        let worstIdx = card.choices.length - 1;
+        let worstScore = Infinity;
+        card.choices.forEach((c, idx) => {
+          const aff = canAffordChoice(c);
+          if (!aff.ok) return;
+          const fx = computeEffectiveFx(c);
+          const score = fx.money + fx.vibe * 2 + fx.order * 2 + fx.rep * 2;
+          if (score < worstScore) {
+            worstScore = score;
+            worstIdx = idx;
+          }
+        });
+        return worstIdx;
+      }
+
+      function clearCardTimer() {
+        if (cardTimerId) {
+          clearInterval(cardTimerId);
+          cardTimerId = null;
+        }
+        cardTimerRemaining = 0;
+        cardTimerTotal = 0;
+        cardTimerForCard = null;
+      }
+
+      function updateTimerUI() {
+        const head = document.getElementById("timerHead");
+        const txt = document.getElementById("timerText");
+        const fill = document.getElementById("timerFill");
+        if (!head || !txt || !fill || cardTimerTotal <= 0) return;
+        const pct = Math.max(0, Math.min(100, (cardTimerRemaining / cardTimerTotal) * 100));
+        txt.textContent = `⏱️ ${cardTimerRemaining}s`;
+        fill.style.width = `${pct}%`;
+        const urgent = cardTimerRemaining <= 4;
+        head.classList.toggle("urgent", urgent);
+        fill.classList.toggle("urgent", urgent);
+      }
+
+      function startCardTimer(card) {
+        if (cardTimerForCard === card && cardTimerId) return;
+        clearCardTimer();
+        const limit = getCardTimeLimit(card);
+        if (!limit || state.mode !== "play") return;
+        cardTimerTotal = limit;
+        cardTimerRemaining = limit;
+        cardTimerForCard = card;
+        updateTimerUI();
+        cardTimerId = setInterval(() => {
+          if (!state || state.mode !== "play" || state.currentCard !== card) {
+            clearCardTimer();
+            return;
+          }
+          cardTimerRemaining -= 1;
+          updateTimerUI();
+          if (cardTimerRemaining > 0 && cardTimerRemaining <= 3) {
+            sfx.tick();
+          }
+          if (cardTimerRemaining <= 0) {
+            clearCardTimer();
+            const worstIdx = getTimeoutChoiceIndex(card);
+            sfx.warn();
+            showToast("⏱️ Czas minął! Zareagowałeś za późno...", "var(--red)");
+            chooseOption(worstIdx, true);
+          }
+        }, 1000);
+      }
+
+      /* -----------------------------
+         Stylized Neon SVG Avatars
+      ----------------------------- */
+      function renderAvatar(card) {
+        const svgMap = {
+          cat_stray: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M22 34 L16 14 L34 25 C38 24 42 24 46 25 L64 14 L58 34 C63 40 64 52 57 60 C50 67 30 67 23 60 C16 52 17 40 22 34Z" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,0.16)"/>
+            <circle cx="31" cy="43" r="4.2" fill="#fde047"/>
+            <circle cx="49" cy="43" r="4.2" fill="#fde047"/>
+            <path d="M37 51 L40 54 L43 51" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M12 46 L25 48 M12 52 L25 51 M68 46 L55 48 M68 52 L55 51" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+          cat_moment: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M22 34 L16 14 L34 25 C38 24 42 24 46 25 L64 14 L58 34 C63 40 64 52 57 60 C50 67 30 67 23 60 C16 52 17 40 22 34Z" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,0.2)"/>
+            <path d="M27 43 Q31 38 35 43 M45 43 Q49 38 53 43" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 52 Q40 57 44 52" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M13 18 L18 22 M67 16 L62 21 M40 8 L40 15" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`,
+          dj_intro: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M18 44 C18 26 28 16 40 16 C52 16 62 26 62 44" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+            <rect x="12" y="40" width="12" height="22" rx="6" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,0.22)"/>
+            <rect x="56" y="40" width="12" height="22" rx="6" stroke="#f43f8e" stroke-width="3" fill="rgba(244,63,142,0.22)"/>
+            <path d="M30 56 V42 M37 56 V34 M44 56 V40 M51 56 V30" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>`,
+          dj_payoff: `<svg viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="24" stroke="#f43f8e" stroke-width="3" fill="rgba(244,63,142,0.16)"/>
+            <circle cx="40" cy="40" r="8" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M16 20 L24 28 M64 20 L56 28 M40 10 V16 M10 40 H16 M64 40 H70" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>`,
+          borsuk_intro: `<svg viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="24" stroke="#f43f8e" stroke-width="2.5" fill="rgba(244,63,142,0.12)"/>
+            <path d="M18 36 H36 V44 C36 48 22 48 18 44 Z M44 36 H62 V44 C58 48 44 48 44 44 Z" fill="#0f172a" stroke="#67e8f9" stroke-width="2.5"/>
+            <path d="M36 39 H44" stroke="#67e8f9" stroke-width="2.5"/>
+            <path d="M31 55 Q42 52 50 56" stroke="#fda4af" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+          brawl: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M40 12 L48 28 L66 26 L53 40 L63 56 L45 50 L36 67 L31 49 L13 48 L27 36 L20 19 L36 27 Z" stroke="#fb7185" stroke-width="3" fill="rgba(244,63,142,0.22)"/>
+            <path d="M32 37 L48 45 M48 34 L34 49" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>`,
+          power_outage: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M46 10 L20 44 H38 L32 70 L60 34 H42 Z" stroke="#fde047" stroke-width="3" fill="rgba(251,191,36,0.24)" stroke-linejoin="round"/>
+          </svg>`,
+          flooded_wc: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M40 12 C40 12 20 35 20 49 C20 60 29 68 40 68 C51 68 60 60 60 49 C60 35 40 12 40 12 Z" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,0.2)"/>
+            <path d="M29 52 Q34 46 40 52 T51 52" stroke="#a5f3fc" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>`,
+          noise_complaint: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M22 50 V38 C22 28 30 20 40 20 C50 20 58 28 58 38 V50 Z" stroke="#fb7185" stroke-width="3" fill="rgba(244,63,142,0.24)"/>
+            <rect x="16" y="50" width="48" height="10" rx="5" fill="#22d3ee" opacity="0.85"/>
+            <path d="M40 8 V14 M15 20 L20 25 M65 20 L60 25" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>`,
+          fridge_fault: `<svg viewBox="0 0 80 80" fill="none">
+            <path d="M40 12 V68 M16 26 L64 54 M64 26 L16 54" stroke="#67e8f9" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="40" cy="40" r="8" stroke="#f43f8e" stroke-width="2.8" fill="rgba(15,20,42,0.9)"/>
+          </svg>`
+        };
+        if (svgMap[card.id]) return svgMap[card.id];
+        return `<span class="avatar-emoji">${card.emoji}</span>`;
       }
 
       function canAffordChoice(choice) {
@@ -1650,16 +2536,38 @@
       }
 
       function stockName(k) {
-        return k === "beer" ? "Piwo" : k === "drink" ? "Drinki" : "Przekąski";
+        if (k === "beer") return "Piwo";
+        if (k === "drink") return "Drinki";
+        if (k === "snack") return "Przekąski";
+        if (k === "shot") return "Shoty";
+        if (k === "lux") return "Lux Alk.";
+        if (k === "cigs") return "Papierosy";
+        return k;
+      }
+
+      function stockIcon(k) {
+        if (k === "beer") return "🍺";
+        if (k === "drink") return "🍸";
+        if (k === "snack") return "🥨";
+        if (k === "shot") return "🥃";
+        if (k === "lux") return "🍾";
+        if (k === "cigs") return "🚬";
+        return "📦";
       }
 
       function computeEffectiveFx(choice) {
-        const raw = Object.assign({ money: 0, vibe: 0, order: 0, rep: 0, beer: 0, drink: 0, snack: 0 }, choice.fx || {});
+        const raw = Object.assign({ money: 0, vibe: 0, order: 0, rep: 0, beer: 0, drink: 0, snack: 0, shot: 0, lux: 0, cigs: 0 }, choice.fx || {});
         if (choice.stock && (choice.stock.beer || choice.stock.drink) && raw.money > 0 && hasUpgrade("nalewak")) {
           raw.money += 8;
         }
-        if (raw.order < 0 && hasUpgrade("ochroniarz")) {
+        if (raw.order < 0 && state.bouncerActive) {
           raw.order = Math.round(raw.order * 0.6);
+        }
+        // Reputacja jest trudniejsza do zdobycia i łatwiejsza do stracenia
+        if (raw.rep > 0) {
+          raw.rep = Math.max(1, Math.round(raw.rep * 0.5));
+        } else if (raw.rep < 0) {
+          raw.rep = Math.round(raw.rep * 1.2);
         }
         return raw;
       }
@@ -1668,11 +2576,14 @@
          Draw Next Card
       ----------------------------- */
       function drawNextCard() {
-        // Priority 1: follow-up cards for active threads (60% chance so they feel organic)
+        const cfg = getNightConfig(state.night);
+
+        // Priority 1: follow-up cards for active threads
         const threadCards = cards.filter(c =>
           c.requiresThread &&
           state.threads.includes(c.requiresThread) &&
-          !state.usedThisNight.includes(c.id)
+          !state.usedThisNight.includes(c.id) &&
+          (!c.chance || Math.random() < c.chance)
         );
         if (threadCards.length > 0 && (Math.random() < 0.65 || state.cardIndex === state.cardsPerNight - 2)) {
           const picked = threadCards[Math.floor(Math.random() * threadCards.length)];
@@ -1680,23 +2591,37 @@
           return picked;
         }
 
-        // Priority 2: standard pool
+        // Priority 2: standard pool (don't repeat vip_promoter if thread already active)
         let pool = cards.filter(c => {
           if (c.requiresThread) return false;
           if (c.uniqueOnce && state.seenUnique.includes(c.id)) return false;
+          if (c.id === "vip_promoter" && state.threads.includes("vip_polecenie")) return false;
           if (state.usedThisNight.includes(c.id)) return false;
           return true;
         });
 
         if (pool.length === 0) {
-          pool = cards.filter(c => !c.requiresThread && !(c.uniqueOnce && state.seenUnique.includes(c.id)));
+          pool = cards.filter(c =>
+            !c.requiresThread &&
+            !(c.uniqueOnce && state.seenUnique.includes(c.id)) &&
+            !(c.id === "vip_promoter" && state.threads.includes("vip_polecenie"))
+          );
         }
 
-        // Weight VIP slightly higher if high rep or Neon 2.0
+        // Weight incidents higher on Thu–Sun weekend rush, VIP higher with high rep / Neon 2.0, night event tweaks
         const weighted = [];
-        const vipBoost = state.rep >= 60 || hasUpgrade("neon2") ? 2 : 1;
+        const vipBoost = state.rep >= 65 || hasUpgrade("neon2") ? 2 : 1;
+        const evId = cfg.event ? cfg.event.id : "";
         for (const c of pool) {
-          const w = c.category === "vip" ? vipBoost : 1;
+          let w = 1;
+          if (c.category === "vip") w = vipBoost;
+          else if (c.category === "incydent") w = cfg.incidentWeight;
+          if (evId === "match") {
+            if (c.id === "brawl") w += 3;
+            if (c.id === "student_beer" || c.id === "couple_date" || c.id === "musician") w += 2;
+          } else if (evId === "karaoke") {
+            if (c.category === "okazja" || c.category === "klient") w += 1;
+          }
           for (let i = 0; i < w; i++) weighted.push(c);
         }
 
@@ -1712,17 +2637,21 @@
          Game Actions
       ----------------------------- */
       function startGame() {
+        clearCardTimer();
+        hideToast();
         state = createInitialState();
+        const cfg = getNightConfig(1);
         state.mode = "play";
-        state.cardsPerNight = 6;
-        state.nightRent = 20 + state.night * 5;
+        state.cardsPerNight = cfg.cards;
+        state.nightRent = cfg.rent;
         state.currentCard = drawNextCard();
-        addLog("Otwierasz Neon Bar. Powodzenia na pierwszej zmianie!");
+        addLog(`Otwierasz Neon Bar — ${cfg.name} (Noc 1/7). Powodzenia!`);
         sfx.night();
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function chooseOption(idx) {
+      function chooseOption(idx, fromTimeout = false) {
         if (state.mode !== "play" || !state.currentCard) return;
         const choice = state.currentCard.choices[idx];
         if (!choice) return;
@@ -1733,6 +2662,7 @@
           showToast(aff.reason, "var(--red)");
           return;
         }
+        clearCardTimer();
 
         // Consume stock
         if (choice.stock) {
@@ -1744,13 +2674,18 @@
         }
 
         const fx = computeEffectiveFx(choice);
+        const curCfg = getNightConfig(state.night);
+        const karaokeBonus = curCfg.event && curCfg.event.id === "karaoke" && choice.stock ? 2 : 0;
         state.money += fx.money;
-        state.vibe = clamp(state.vibe + fx.vibe, 0, 100);
+        state.vibe = clamp(state.vibe + fx.vibe + karaokeBonus, 0, 100);
         state.order = clamp(state.order + fx.order, 0, 100);
         state.rep = clamp(state.rep + fx.rep, 0, 100);
         state.stock.beer = Math.max(0, state.stock.beer + fx.beer);
         state.stock.drink = Math.max(0, state.stock.drink + fx.drink);
         state.stock.snack = Math.max(0, state.stock.snack + fx.snack);
+        state.stock.shot = Math.max(0, state.stock.shot + (fx.shot || 0));
+        state.stock.lux = Math.max(0, state.stock.lux + (fx.lux || 0));
+        state.stock.cigs = Math.max(0, state.stock.cigs + (fx.cigs || 0));
 
         if (fx.money > 0) {
           state.nightEarned += fx.money;
@@ -1768,8 +2703,8 @@
           state.threads.push(choice.addThread);
         }
 
-        addLog(`${state.currentCard.name}: ${choice.msg || choice.label}`);
-        showToast(choice.msg || choice.label, fx.money > 0 ? "var(--green)" : "var(--cyan)");
+        addLog(`${state.currentCard.name}: ${fromTimeout ? "[Czas minął] " : ""}${choice.msg || choice.label}`);
+        showToast(fromTimeout ? `⏱️ Czas minął! ${choice.msg || choice.label}` : (choice.msg || choice.label), fromTimeout ? "var(--red)" : (fx.money > 0 ? "var(--green)" : "var(--cyan)"));
         clearPreview();
 
         // Check immediate defeat
@@ -1789,6 +2724,9 @@
         }
         saveBest(state.money);
         render();
+        if (window.scrollY > 120) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
 
       function checkLose() {
@@ -1811,17 +2749,31 @@
       }
 
       function finishNight() {
-        state.nightRent = 20 + state.night * 5;
+        const cfg = getNightConfig(state.night);
+        state.nightRent = cfg.rent;
         state.money -= state.nightRent;
 
+        // Weekend wear on bar order (reduced by bouncer)
+        let wear = cfg.wear || 0;
+        if (wear > 0 && state.bouncerActive) wear = Math.round(wear * 0.6);
+        state.nightWear = wear;
+        if (wear > 0) {
+          state.order = clamp(state.order - wear, 0, 100);
+        }
+
+        // One-night bouncer contract ends at dawn
+        const hadBouncer = state.bouncerActive;
+        state.bouncerActive = false;
+
         if (hasUpgrade("audio")) state.vibe = clamp(state.vibe + 5, 0, 100);
-        if (hasUpgrade("neon2")) state.rep = clamp(state.rep + 6, 0, 100);
+        if (hasUpgrade("neon2")) state.rep = clamp(state.rep + 3, 0, 100);
         if (hasUpgrade("kredens")) {
           state.stock.beer += 1;
           state.stock.drink += 1;
         }
 
-        addLog(`Koniec nocy ${state.night}. Czynsz i rachunki: -${state.nightRent} zł.`);
+        addLog(`Koniec: ${cfg.name}. Czynsz: -${state.nightRent} zł${wear > 0 ? `, tłum weekendowy: -${wear} Porządku` : ""}${hadBouncer ? " • Zmiana Kafara dobiegła końca" : ""}.`);
+        hideToast();
         if (checkLose()) {
           sfx.lose();
           return;
@@ -1838,23 +2790,52 @@
       }
 
       function buySupply(type) {
+        const nextCfg = getNightConfig(state.night + 1);
+        const prices = getSupplyPrices(nextCfg);
         sfx.click();
-        if (type === "beer" && state.money >= 12) {
-          state.money -= 12;
+        if (type === "beer" && state.money >= prices.beer) {
+          state.money -= prices.beer;
           state.stock.beer += 2;
-          showToast("Kupiono +2 Piwa (-12 zł)", "var(--amber)");
-        } else if (type === "drink" && state.money >= 18) {
-          state.money -= 18;
+          showToast(`Kupiono +2 Piwa (-${prices.beer} zł)`, "var(--amber)");
+        } else if (type === "drink" && state.money >= prices.drink) {
+          state.money -= prices.drink;
           state.stock.drink += 2;
-          showToast("Kupiono +2 Drinki (-18 zł)", "var(--amber)");
-        } else if (type === "snack" && state.money >= 12) {
-          state.money -= 12;
+          showToast(`Kupiono +2 Drinki (-${prices.drink} zł)`, "var(--amber)");
+        } else if (type === "snack" && state.money >= prices.snack) {
+          state.money -= prices.snack;
           state.stock.snack += 2;
-          showToast("Kupiono +2 Przekąski (-12 zł)", "var(--amber)");
-        } else if (type === "clean" && state.money >= 20) {
-          state.money -= 20;
+          showToast(`Kupiono +2 Przekąski (-${prices.snack} zł)`, "var(--amber)");
+        } else if (type === "shot" && state.money >= prices.shot) {
+          state.money -= prices.shot;
+          state.stock.shot += 4;
+          showToast(`Kupiono +4 Shoty (-${prices.shot} zł)`, "var(--amber)");
+        } else if (type === "lux" && state.money >= prices.lux) {
+          state.money -= prices.lux;
+          state.stock.lux += 1;
+          showToast(`Kupiono +1 Lux Alkohol (-${prices.lux} zł)`, "var(--amber)");
+        } else if (type === "cigs" && state.money >= prices.cigs) {
+          state.money -= prices.cigs;
+          state.stock.cigs += 2;
+          showToast(`Kupiono +2 Papierosy (-${prices.cigs} zł)`, "var(--amber)");
+        } else if (type === "clean" && state.money >= prices.clean) {
+          state.money -= prices.clean;
           state.order = clamp(state.order + 20, 0, 100);
-          showToast("Posprzątano lokal: +20 Porządku (-20 zł)", "var(--green)");
+          showToast(`Posprzątano lokal: +20 Porządku (-${prices.clean} zł)`, "var(--green)");
+        } else if (type === "bouncer") {
+          if (state.bouncerActive) {
+            showToast("Kafar jest już wynajęty na następną noc!", "var(--cyan)");
+            return;
+          }
+          if (state.money < nextCfg.bouncerCost) {
+            sfx.warn();
+            showToast("Za mało gotówki na ochroniarza!", "var(--red)");
+            return;
+          }
+          state.money -= nextCfg.bouncerCost;
+          state.bouncerActive = true;
+          addLog(`Wynajęto „Kafara” tylko na noc: ${nextCfg.name} (-${nextCfg.bouncerCost} zł).`);
+          showToast(`Kafar wynajęty na ${nextCfg.name} (-${nextCfg.bouncerCost} zł)`, "var(--green)");
+          sfx.cash();
         } else {
           sfx.warn();
           showToast("Za mało gotówki!", "var(--red)");
@@ -1879,17 +2860,24 @@
       }
 
       function startNextNight() {
+        clearCardTimer();
+        hideToast();
         state.night += 1;
+        const cfg = getNightConfig(state.night);
         state.cardIndex = 0;
-        state.cardsPerNight = Math.min(8, 5 + Math.ceil(state.night / 2));
+        state.cardsPerNight = cfg.cards;
         state.nightEarned = 0;
         state.nightServed = 0;
         state.usedThisNight = [];
         state.mode = "play";
+        if (cfg.event && cfg.event.id === "retro") {
+          state.vibe = clamp(state.vibe + 4, 0, 100);
+        }
         state.currentCard = drawNextCard();
-        addLog(`Start Nocy ${state.night}!`);
+        addLog(`Start Nocy ${state.night}: ${cfg.name}${cfg.event ? ` (${cfg.event.icon} ${cfg.event.label})` : ""}!`);
         sfx.night();
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function continueEndless() {
@@ -1898,7 +2886,7 @@
       }
 
       /* -----------------------------
-         Hover Preview Deltas
+         Hover Preview Deltas (clamped to actual change)
       ----------------------------- */
       function previewChoice(idx) {
         if (!state || state.mode !== "play" || !state.currentCard) return;
@@ -1906,9 +2894,9 @@
         if (!c) return;
         const fx = computeEffectiveFx(c);
         setPreview("prevMoney", fx.money, " zł");
-        setPreview("prevVibe", fx.vibe, "");
-        setPreview("prevOrder", fx.order, "");
-        setPreview("prevRep", fx.rep, "");
+        setPreview("prevVibe", clamp(state.vibe + fx.vibe, 0, 100) - state.vibe, "");
+        setPreview("prevOrder", clamp(state.order + fx.order, 0, 100) - state.order, "");
+        setPreview("prevRep", clamp(state.rep + fx.rep, 0, 100) - state.rep, "");
       }
 
       function setPreview(id, val, suffix) {
@@ -1937,10 +2925,17 @@
         const best = Math.max(loadBest(), state ? state.money : 0);
         document.getElementById("pillBest").textContent = `🏆 Rekord: ${best} zł`;
 
+        const cfg = getNightConfig(state.night);
+        // Screen mood atmosphere
+        document.body.classList.toggle("mood-chaos", state.mode === "play" && state.order <= 25);
+        document.body.classList.toggle("mood-hype", state.mode === "play" && state.vibe >= 80);
+
+        const pillNight = document.getElementById("pillNight");
         const nightLabel = state.endless
-          ? `🌙 Noc ${state.night} (∞)`
-          : `🌙 Noc ${state.night} / ${MAX_NIGHTS}`;
-        document.getElementById("pillNight").textContent = nightLabel;
+          ? `🌙 Noc ${state.night} (∞) • ${cfg.short}`
+          : `🌙 Noc ${state.night}/${MAX_NIGHTS} • ${cfg.short}${cfg.weekend ? " 🔥" : ""}`;
+        pillNight.textContent = nightLabel;
+        pillNight.className = cfg.weekend ? "pill weekend" : "pill cyan";
         document.getElementById("pillCard").textContent =
           state.mode === "play"
             ? `🃏 Karta ${Math.min(state.cardIndex + 1, state.cardsPerNight)} / ${state.cardsPerNight}`
@@ -1968,10 +2963,16 @@
         document.getElementById("stkBeer").textContent = state.stock.beer;
         document.getElementById("stkDrink").textContent = state.stock.drink;
         document.getElementById("stkSnack").textContent = state.stock.snack;
+        document.getElementById("stkShot").textContent = state.stock.shot;
+        document.getElementById("stkLux").textContent = state.stock.lux;
+        document.getElementById("stkCigs").textContent = state.stock.cigs;
         document.getElementById("stkBeerBox").classList.toggle("empty", state.stock.beer === 0);
         document.getElementById("stkDrinkBox").classList.toggle("empty", state.stock.drink === 0);
         document.getElementById("stkSnackBox").classList.toggle("empty", state.stock.snack === 0);
-        const low = state.stock.beer === 0 || state.stock.drink === 0 || state.stock.snack === 0;
+        document.getElementById("stkShotBox").classList.toggle("empty", state.stock.shot === 0);
+        document.getElementById("stkLuxBox").classList.toggle("empty", state.stock.lux === 0);
+        document.getElementById("stkCigsBox").classList.toggle("empty", state.stock.cigs === 0);
+        const low = Object.values(state.stock).some(v => v === 0);
         document.getElementById("stockWarn").textContent = low ? "Braki!" : "";
 
         // Threads
@@ -1999,6 +3000,19 @@
           }).join("");
         }
 
+        // Bouncer status
+        const bBadge = document.getElementById("bouncerBadge");
+        const bList = document.getElementById("bouncerStatus");
+        if (state.bouncerActive) {
+          bBadge.textContent = "Aktywny";
+          bBadge.style.color = "var(--green)";
+          bList.innerHTML = `<div class="tag-item upgrade"><span>🦍</span><span><strong>Kafar na zmianie</strong> (-40% strat Porządku)</span></div>`;
+        } else {
+          bBadge.textContent = "Brak";
+          bBadge.style.color = "var(--muted)";
+          bList.innerHTML = `<div class="muted-empty">Brak ochrony. Możesz wynająć Kafara na 1 noc w hurtowni.</div>`;
+        }
+
         // Log
         const lList = document.getElementById("logList");
         if (state.log.length === 0) {
@@ -2020,7 +3034,9 @@
             btn.addEventListener("mouseleave", clearPreview);
             btn.addEventListener("click", () => chooseOption(i));
           });
+          startCardTimer(state.currentCard);
         } else if (state.mode === "shop") {
+          clearCardTimer();
           stage.innerHTML = renderShop();
           stage.querySelectorAll("[data-supply]").forEach(btn => {
             btn.addEventListener("click", () => buySupply(btn.dataset.supply));
@@ -2030,10 +3046,12 @@
           });
           document.getElementById("btnNextNight").onclick = startNextNight;
         } else if (state.mode === "win") {
+          clearCardTimer();
           stage.innerHTML = renderWin();
           document.getElementById("btnEndless").onclick = continueEndless;
           document.getElementById("btnPlayAgain").onclick = startGame;
         } else if (state.mode === "lose") {
+          clearCardTimer();
           stage.innerHTML = renderLose();
           document.getElementById("btnRetry").onclick = startGame;
         }
@@ -2045,14 +3063,16 @@
             <div style="font-size:3rem;">🌃🍸</div>
             <div class="hero-neon">Neon Bar</div>
             <p>
-              Witaj na nocnej zmianie! Obsługuj klientów z magazynu, reaguj na bójki,
-              śledź wątki konsekwencji i rozwijaj lokal przez <strong>5 intensywnych nocy</strong>.
+              Witaj na nocnej zmianie! Obsługuj klientów z magazynu, reaguj na awarie i bójki,
+              śledź wątki konsekwencji i przetrwaj <strong>cały tydzień — 7 nocy</strong>.
+              Od <strong>piątku do niedzieli</strong> szykuj się na tłumy, droższy czynsz i częstsze incydenty!
             </p>
             <div class="rules-chips">
               <span class="pill cyan">💰 Nie zbankrutuj (&lt; 0 zł)</span>
               <span class="pill pink">🎵 Pilnuj klimatu (&gt; 0)</span>
               <span class="pill amber">🛡️ Pilnuj porządku (&gt; 0)</span>
-              <span class="pill" style="border-color:rgba(167,139,250,0.45);color:#ddd6fe;">🧵 Wybory mają konsekwencje</span>
+              <span class="pill weekend">🔥 Weekend: Pt–Nd = tryb hard</span>
+              <span class="pill" style="border-color:rgba(167,139,250,0.45);color:#ddd6fe;">🦍 Ochroniarz tylko na 1 noc</span>
             </div>
             <div style="margin-top:8px;">
               <button class="primary-btn" id="btnStart">Otwórz bar →</button>
@@ -2079,14 +3099,16 @@
           const tags = [];
           if (c.stock) {
             for (const [k, q] of Object.entries(c.stock)) {
-              const icon = k === "beer" ? "🍺" : k === "drink" ? "🍸" : "🥨";
-              tags.push(`<span class="fx cost">-${q} ${icon} ${stockName(k)}</span>`);
+              tags.push(`<span class="fx cost">-${q} ${stockIcon(k)} ${stockName(k)}</span>`);
             }
           }
           if (fx.money) tags.push(`<span class="fx ${fx.money > 0 ? "pos" : "neg"}">${fx.money > 0 ? "+" : ""}${fx.money} zł</span>`);
           if (fx.beer) tags.push(`<span class="fx pos">+${fx.beer} 🍺</span>`);
           if (fx.drink) tags.push(`<span class="fx pos">+${fx.drink} 🍸</span>`);
           if (fx.snack) tags.push(`<span class="fx pos">+${fx.snack} 🥨</span>`);
+          if (fx.shot) tags.push(`<span class="fx pos">+${fx.shot} 🥃</span>`);
+          if (fx.lux) tags.push(`<span class="fx pos">+${fx.lux} 🍾</span>`);
+          if (fx.cigs) tags.push(`<span class="fx pos">+${fx.cigs} 🚬</span>`);
           if (fx.vibe) tags.push(`<span class="fx ${fx.vibe > 0 ? "pos" : "neg"}">${fx.vibe > 0 ? "+" : ""}${fx.vibe} Klimat</span>`);
           if (fx.order) tags.push(`<span class="fx ${fx.order > 0 ? "pos" : "neg"}">${fx.order > 0 ? "+" : ""}${fx.order} Porządek</span>`);
           if (fx.rep) tags.push(`<span class="fx ${fx.rep > 0 ? "pos" : "neg"}">${fx.rep > 0 ? "+" : ""}${fx.rep} Rep.</span>`);
@@ -2104,14 +3126,34 @@
           `;
         }).join("");
 
+        const cfg = getNightConfig(state.night);
+        const eventHtml = cfg.event ? `
+          <div class="event-banner ${cfg.event.cls}">
+            <span><strong>${cfg.event.icon} ${cfg.event.label}</strong> — ${cfg.event.desc}</span>
+          </div>
+        ` : "";
+
+        const timeLimit = getCardTimeLimit(card);
+        const timerHtml = timeLimit > 0 ? `
+          <div class="timer-wrap">
+            <div class="timer-head" id="timerHead">
+              <span>⚡ Pilny incydent — szybka decyzja!</span>
+              <span id="timerText">⏱️ ${timeLimit}s</span>
+            </div>
+            <div class="timer-track"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+          </div>
+        ` : "";
+
         return `
+          ${eventHtml}
           <article class="game-card">
             <div class="card-top">
               <span class="badge ${card.category}">${categoryLabel(card.category)}</span>
               <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">Karta ${state.cardIndex + 1} z ${state.cardsPerNight}</span>
             </div>
+            ${timerHtml}
             <div class="card-body">
-              <div class="portrait">${card.emoji}</div>
+              <div class="portrait ${card.category}">${renderAvatar(card)}</div>
               <div class="card-title-group">
                 <h2>${card.name}</h2>
                 <div class="card-role">${card.role}</div>
@@ -2120,11 +3162,14 @@
             </div>
             <div class="choices">${choicesHtml}</div>
           </article>
-          <div class="hint-keys">Podpowiedź: najedź na opcję, aby podejrzeć zmianę statystyk. Możesz użyć klawiszy 1–${card.choices.length}.</div>
+          <div class="hint-keys">Podpowiedź: najedź na opcję, aby podejrzeć zmianę statystyk. ${card.choices.length === 1 ? "Możesz użyć klawisza 1." : `Możesz użyć klawiszy 1–${card.choices.length}.`}</div>
         `;
       }
 
       function renderShop() {
+        const curCfg = getNightConfig(state.night);
+        const nextCfg = getNightConfig(state.night + 1);
+        const prices = getSupplyPrices(nextCfg);
         const upgHtml = UPGRADES.map(u => {
           const owned = hasUpgrade(u.id);
           return `
@@ -2144,8 +3189,10 @@
           <div class="shop-wrap">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
-                <h2 style="font-size:1.25rem;">🌙 Podsumowanie Nocy ${state.night}</h2>
-                <div style="font-size:0.82rem;color:var(--muted);">Uzupełnij magazyn i rozbuduj lokal przed kolejną zmianą.</div>
+                <h2 style="font-size:1.25rem;">🌙 Podsumowanie: ${curCfg.name} (Noc ${state.night})</h2>
+                <div style="font-size:0.82rem;color:var(--muted);">
+                  Następna zmiana: <strong>${nextCfg.name}</strong> (${nextCfg.cards} kart, czynsz ${nextCfg.rent} zł)${nextCfg.weekend ? " • <span style='color:var(--amber);font-weight:700;'>🔥 WEEKEND! Więcej gości i incydentów!</span>" : ""}
+                </div>
               </div>
               <span class="pill cyan">💰 Masz: ${state.money} zł</span>
             </div>
@@ -2154,26 +3201,47 @@
               <div><div class="k">Utarg</div><div class="v" style="color:var(--green)">+${state.nightEarned} zł</div></div>
               <div><div class="k">Obsłużono</div><div class="v">${state.nightServed}</div></div>
               <div><div class="k">Czynsz</div><div class="v" style="color:var(--red)">-${state.nightRent} zł</div></div>
-              <div><div class="k">Wątki</div><div class="v">${state.threads.length}</div></div>
+              <div><div class="k">${state.nightWear > 0 ? "Tłum weekend." : "Wątki"}</div><div class="v" style="${state.nightWear > 0 ? "color:var(--red)" : ""}">${state.nightWear > 0 ? `-${state.nightWear} Porz.` : state.threads.length}</div></div>
             </div>
 
-            <div class="panel-title" style="margin:2px 0 0;"><span>📦 Hurtownia nocna</span></div>
+            <div class="panel-title" style="margin:2px 0 0;"><span>📦 Hurtownia nocna & obsługa jednorazowa</span>${prices.weekend ? `<span style="color:var(--amber);">🔥 Ceny weekendowe!</span>` : ""}</div>
             <div class="shop-grid">
               <div class="shop-item">
                 <div><h4>🍺 +2 Piwa</h4><p>Podstawa baru — stały popyt co noc.</p></div>
-                <button class="buy-btn" data-supply="beer" ${state.money < 12 ? "disabled" : ""}>Kup za 12 zł</button>
+                <button class="buy-btn" data-supply="beer" ${state.money < prices.beer ? "disabled" : ""}>Kup za ${prices.beer} zł</button>
               </div>
               <div class="shop-item">
                 <div><h4>🍸 +2 Drinki</h4><p>Wysoka marża i bonus dla VIP-ów.</p></div>
-                <button class="buy-btn" data-supply="drink" ${state.money < 18 ? "disabled" : ""}>Kup za 18 zł</button>
+                <button class="buy-btn" data-supply="drink" ${state.money < prices.drink ? "disabled" : ""}>Kup za ${prices.drink} zł</button>
               </div>
               <div class="shop-item">
                 <div><h4>🥨 +2 Przekąski</h4><p>Łatwe napiwki i ratunek przy bójkach.</p></div>
-                <button class="buy-btn" data-supply="snack" ${state.money < 12 ? "disabled" : ""}>Kup za 12 zł</button>
+                <button class="buy-btn" data-supply="snack" ${state.money < prices.snack ? "disabled" : ""}>Kup za ${prices.snack} zł</button>
+              </div>
+              <div class="shop-item">
+                <div><h4>🥃 +4 Shoty</h4><p>Tani, szybki towar na tłumy i weekendowe kolejki.</p></div>
+                <button class="buy-btn" data-supply="shot" ${state.money < prices.shot ? "disabled" : ""}>Kup za ${prices.shot} zł</button>
+              </div>
+              <div class="shop-item">
+                <div><h4>🍾 +1 Luksusowy alkohol</h4><p>Ekskluzywna półka dla VIP-ów — ogromny zarobek i Reputacja.</p></div>
+                <button class="buy-btn" data-supply="lux" ${state.money < prices.lux ? "disabled" : ""}>Kup za ${prices.lux} zł</button>
+              </div>
+              <div class="shop-item">
+                <div><h4>🚬 +2 Papierosy</h4><p>Dodatkowa sprzedaż z lady i dla stałych bywalców.</p></div>
+                <button class="buy-btn" data-supply="cigs" ${state.money < prices.cigs ? "disabled" : ""}>Kup za ${prices.cigs} zł</button>
               </div>
               <div class="shop-item">
                 <div><h4>🧹 Ekipa sprzątająca</h4><p>Natychmiast +20 do Porządku w lokalu.</p></div>
-                <button class="buy-btn" data-supply="clean" ${state.money < 20 ? "disabled" : ""}>Kup za 20 zł</button>
+                <button class="buy-btn" data-supply="clean" ${state.money < prices.clean ? "disabled" : ""}>Kup za ${prices.clean} zł</button>
+              </div>
+              <div class="shop-item" style="grid-column: 1 / -1; border-color: ${state.bouncerActive ? "rgba(52,211,153,0.5)" : "rgba(251,191,36,0.45)"};">
+                <div>
+                  <h4>🦍 Ochroniarz „Kafar” <span style="font-size:0.72rem;color:var(--amber);font-weight:700;">(na 1 noc: ${nextCfg.name})</span></h4>
+                  <p>Zmniejsza wszystkie straty Porządku o 40% tylko podczas najbliższej zmiany. Po świcie trzeba wynająć go ponownie.</p>
+                </div>
+                <button class="buy-btn" data-supply="bouncer" ${state.bouncerActive || state.money < nextCfg.bouncerCost ? "disabled" : ""}>
+                  ${state.bouncerActive ? `✓ Wynajęty na ${nextCfg.name}` : `Wynajmij na ${nextCfg.name} (${nextCfg.bouncerCost} zł)`}
+                </button>
               </div>
             </div>
 
@@ -2181,17 +3249,17 @@
             <div class="shop-grid">${upgHtml}</div>
 
             <div style="display:flex;justify-content:flex-end;margin-top:4px;">
-              <button class="primary-btn" id="btnNextNight">Rozpocznij Noc ${state.night + 1} →</button>
+              <button class="primary-btn" id="btnNextNight">Rozpocznij: ${nextCfg.name} (Noc ${state.night + 1}) →</button>
             </div>
           </div>
         `;
       }
 
       function getGrade() {
-        const score = state.money + state.rep * 2 + state.upgrades.length * 40;
-        if (score >= 460) return "S";
-        if (score >= 340) return "A";
-        if (score >= 240) return "B";
+        const score = state.money + state.rep * 2 + state.upgrades.length * 45;
+        if (score >= 420) return "S";
+        if (score >= 320) return "A";
+        if (score >= 220) return "B";
         return "C";
       }
 
@@ -2200,9 +3268,9 @@
         return `
           <div class="hero">
             <div style="font-size:3rem;">🏆✨</div>
-            <div class="hero-neon">Przetrwałeś 5 nocy!</div>
+            <div class="hero-neon">Przetrwałeś cały tydzień!</div>
             <p>
-              Twój lokal stał się legendą dzielnicy. Ocena końcowa: <strong style="color:var(--amber);font-size:1.3rem;">${grade}</strong>
+              Twój lokal wytrzymał wszystkie 7 nocy — łącznie z szalonym weekendem! Ocena końcowa: <strong style="color:var(--amber);font-size:1.3rem;">${grade}</strong>
             </p>
             <div class="shop-summary" style="width:100%;max-width:520px;">
               <div><div class="k">Kasa</div><div class="v" style="color:var(--green)">${state.money} zł</div></div>
@@ -2240,6 +3308,10 @@
       /* -----------------------------
          Wire global controls & keyboard
       ----------------------------- */
+      document.getElementById("btnMusic").addEventListener("click", () => {
+        toggleMusic();
+      });
+
       document.getElementById("btnSound").addEventListener("click", () => {
         soundOn = !soundOn;
         document.getElementById("btnSound").textContent = soundOn ? "🔊 Dźwięk" : "🔇 Wycisz.";
