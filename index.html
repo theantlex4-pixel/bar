@@ -1026,7 +1026,7 @@
 
         <!-- Achievements (collapsible) -->
         <details class="panel" id="achievementsDetails" style="padding:10px 14px;">
-          <summary class="panel-title" style="margin-bottom:0;cursor:pointer;list-style:none;user-select:none;"><span>🏅 Osiągnięcia ▾</span><span id="achCount">0/8</span></summary>
+          <summary class="panel-title" style="margin-bottom:0;cursor:pointer;list-style:none;user-select:none;"><span>🏅 Osiągnięcia <span id="achCaret">▾</span></span><span id="achCount">0/8</span></summary>
           <div class="tag-list" id="achievementsList" style="margin-top:10px;">
             <div class="muted-empty">Odblokuj osiągnięcia podczas gry!</div>
           </div>
@@ -1316,9 +1316,9 @@
         { name: "Wtorek",       short: "Wt",  cards: 9,  rent: 55, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "retro", icon: "🕹️", label: "Noc Retro", desc: "+4 Klimatu na start zmiany i luźna atmosfera.", cls: "retro" } },
         { name: "Środa",        short: "Śr",  cards: 10, rent: 65, weekend: false, incidentWeight: 1, wear: 0, bouncerCost: 45, event: { id: "karaoke", icon: "🎤", label: "Noc Karaoke", desc: "+1 Klimatu za obsługę + dużo większy popyt na drinki i shoty!", cls: "karaoke" } },
         { name: "Czwartek",     short: "Czw", cards: 11, rent: 75, weekend: false, incidentWeight: 2, wear: 0, bouncerCost: 45, event: { id: "match", icon: "⚽", label: "Mecz w TV", desc: "Tłum na piwo (+więcej kart z piwem), ale większe ryzyko bójki!", cls: "match" } },
-        { name: "Piątek",       short: "Pt",  cards: 13, rent: 90, weekend: true,  incidentWeight: 3, wear: 5, bouncerCost: 60, event: { id: "weekend", icon: "🔥", label: "Gorączka Piątku", desc: "Droższa hurtownia, zegar 10s na incydentach i tłum!", cls: "weekend" } },
-        { name: "Sobota",       short: "Sob", cards: 14, rent: 105, weekend: true,  incidentWeight: 4, wear: 8, bouncerCost: 60, event: { id: "weekend", icon: "💥", label: "Szczyt Weekendu", desc: "Najwięcej gości, najwyższy czynsz i ryzyko awarii!", cls: "weekend" } },
-        { name: "Niedziela",    short: "Nd",  cards: 12, rent: 120, weekend: true,  incidentWeight: 3, wear: 4, bouncerCost: 60, event: { id: "weekend", icon: "🛋️", label: "Niedzielny After", desc: "Weekendowy poślizg: droższa hurtownia i zmęczeni goście.", cls: "weekend" } }
+        { name: "Piątek",       short: "Pt",  cards: 13, rent: 75, weekend: true,  incidentWeight: 3, wear: 5, bouncerCost: 60, event: { id: "weekend", icon: "🔥", label: "Gorączka Piątku", desc: "Droższa hurtownia, zegar 10s na incydentach i tłum!", cls: "weekend" } },
+        { name: "Sobota",       short: "Sob", cards: 14, rent: 85, weekend: true,  incidentWeight: 4, wear: 8, bouncerCost: 60, event: { id: "weekend", icon: "💥", label: "Szczyt Weekendu", desc: "Najwięcej gości, najwyższy czynsz i ryzyko awarii!", cls: "weekend" } },
+        { name: "Niedziela",    short: "Nd",  cards: 12, rent: 95, weekend: true,  incidentWeight: 3, wear: 4, bouncerCost: 60, event: { id: "weekend", icon: "🛋️", label: "Niedzielny After", desc: "Weekendowy poślizg: droższa hurtownia i zmęczeni goście.", cls: "weekend" } }
       ];
 
       function getSupplyPrices(nightCfg) {
@@ -2907,7 +2907,7 @@
         if (raw.vibe > 0) {
           const specialCardIds = ["dj_intro", "dj_payoff", "musician", "karaoke_darek", "karaoke_office", "karaoke_diva", "train_shots", "critic_review", "cat_stray"];
           const isSpecial = state.currentCard && specialCardIds.includes(state.currentCard.id);
-          raw.vibe = isSpecial ? (state.currentCard.id === "train_shots" ? raw.vibe : Math.max(2, Math.round(raw.vibe * 0.65))) : 1;
+          raw.vibe = isSpecial ? (state.currentCard.id === "train_shots" ? raw.vibe : Math.max(2, Math.round(raw.vibe * 0.7))) : Math.min(3, Math.max(1, Math.round(raw.vibe * 0.45)));
         }
         if (raw.rep > 0) {
           raw.rep = Math.max(1, Math.round(raw.rep * 0.35));
@@ -3139,8 +3139,8 @@
         const cfg = getNightConfig(state.night);
         state.nightRent = cfg.rent;
         const weekNum = Math.floor((state.night - 1) / 7) + 1;
-        state.nightUtilities = 18 + state.upgrades.length * 8;
-        state.nightWages = (cfg.weekend ? 40 : 20) + (weekNum - 1) * 10;
+        state.nightUtilities = 12 + state.upgrades.length * 5;
+        state.nightWages = (cfg.weekend ? 26 : 14) + (weekNum - 1) * 8;
         state.money -= (state.nightRent + state.nightUtilities + state.nightWages);
 
         // Burgery psują się na wejściu do weekendu (koniec Czwartku -> Piątek)
@@ -3179,8 +3179,8 @@
         }
         state.bouncerActive = false;
 
-        state.vibe = clamp(state.vibe - 6, 0, 100);
-        state.rep = clamp(state.rep - 3, 0, 100);
+        state.vibe = clamp(state.vibe - 2, 0, 100);
+        state.rep = clamp(state.rep - 1, 0, 100);
         if (hasUpgrade("audio")) state.vibe = clamp(state.vibe + 5, 0, 100);
         if (hasUpgrade("monitoring")) state.order = clamp(state.order + 5, 0, 100);
         if (hasUpgrade("neon2")) state.rep = clamp(state.rep + 3, 0, 100);
@@ -3704,9 +3704,9 @@
 
       function getGrade() {
         const score = state.money + state.rep * 2 + state.vibe + state.order + state.upgrades.length * 30;
-        if (score >= 700 && state.order >= 50 && state.vibe >= 60) return "S";
-        if (score >= 520 && state.order >= 35) return "A";
-        if (score >= 340) return "B";
+        if (score >= 540 && state.order >= 50 && state.vibe >= 60) return "S";
+        if (score >= 420 && state.order >= 35) return "A";
+        if (score >= 300) return "B";
         return "C";
       }
 
@@ -3755,6 +3755,14 @@
       /* -----------------------------
          Wire global controls & keyboard
       ----------------------------- */
+      const achDet = document.getElementById("achievementsDetails");
+      if (achDet) {
+        achDet.addEventListener("toggle", () => {
+          const caret = document.getElementById("achCaret");
+          if (caret) caret.textContent = achDet.open ? "▴" : "▾";
+        });
+      }
+
       document.getElementById("btnMusic").addEventListener("click", () => {
         toggleMusic();
       });
